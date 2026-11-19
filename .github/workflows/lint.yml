@@ -1,0 +1,17 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  bicep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build all Bicep files
+        run: |
+          if ! find . -name '*.bicep' | grep -q .; then echo 'No Bicep files yet'; exit 0; fi
+          az bicep install
+          find . -name '*.bicep' -print0 | xargs -0 -n1 az bicep build --stdout > /dev/null

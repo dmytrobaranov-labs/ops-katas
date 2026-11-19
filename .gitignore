@@ -1,0 +1,22 @@
+# Secrets
+.env
+*.env
+*.pfx
+*.pem
+*.key
+*.publishsettings
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Bicep / ARM build output
+*.compiled.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
