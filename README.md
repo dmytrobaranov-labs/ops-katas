@@ -4,7 +4,9 @@ Operations and cloud labs by [Dmytro Baranov](https://www.linkedin.com/in/dmytro
 
 | Folder | What's inside |
 |---|---|
-| [`azure/`](azure/) | Azure practice: services, deployments and scripts (Bicep / Azure CLI) |
+| [`azure/`](azure/) | Azure practice: services, deployments and scripts (Bicep / Azure CLI, Terraform, AKS) |
+| [`voice/`](voice/) | Voice and telephony: Asterisk IVR, SIP/RTP tracing and incidents |
+| [`support/`](support/) | L2 application support: process engines, monitoring, logs, ticketing |
 
 Each lab lives in its own subfolder with a README: the goal, the steps, how to clean up the resources, and what I learned.
 
