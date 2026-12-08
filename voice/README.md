@@ -2,4 +2,4 @@
 
 | Lab | Topic | Status |
 |---|---|---|
-| [asterisk-ivr](asterisk-ivr/) | Asterisk IVR in Docker, SIP/RTP traces, typical voice incidents (in Ukrainian) | AI-generated · To verify |
+| [asterisk-ivr](asterisk-ivr/) | Asterisk IVR in Docker, SIP/RTP traces, typical voice incidents | AI-generated · To verify |

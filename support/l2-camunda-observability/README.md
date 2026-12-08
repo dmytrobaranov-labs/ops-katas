@@ -4,75 +4,75 @@ Dec 6, 2026 · Dmytro Baranov
 
 **Status:** `AI-generated · To verify`
 
-Вакансия L2 Application Support в украинском банке. Block 1, 2 и 4 закрывают Kubernetes, Linux/Docker, Azure и разбор инцидентов. Block 5 добавляет то, чего в них нет: Camunda, Prometheus/Grafana, ELK, Jira/Confluence, on-call и банковский домен. Всего около 37 часов новой работы плюс 5,5 часа повторения.
+An L2 Application Support role at a Ukrainian bank. Blocks 1, 2 and 4 cover Kubernetes, Linux/Docker, Azure and incident analysis. Block 5 adds what they lack: Camunda, Prometheus/Grafana, ELK, Jira/Confluence, on-call and the banking domain. About 37 hours of new work plus 5.5 hours of review.
 
-## Покрытие требований
+## Requirements coverage
 
-Полностью лабы не закрывают ни одно из 13 требований. Шесть не покрывала ни одна лаба: Camunda, Prometheus/Grafana, ELK, Jira/Confluence, on-call и банковский домен. Остальные семь закрыты частично.
+No lab fully covers any of the 13 requirements. Six were covered by no lab at all: Camunda, Prometheus/Grafana, ELK, Jira/Confluence, on-call and the banking domain. The other seven are covered partly.
 
-| Требование вакансии | Что уже есть в лабах | Чего не хватало → где закрываем |
+| Role requirement | What the labs already have | What was missing → where we cover it |
 | --- | --- | --- |
-| L2-поддержка приложений и ПО | Block 1 Part B (триаж подов), Block 2 Part E (Linux/Docker/Terraform), Block 4 Part D (инциденты .NET + Azure) | Нет BPM/Java-приложения → Part A, Part G |
-| Hands-on Camunda | — | Всё → Part A, B, G; Camunda 8 для общего понимания |
-| Grafana, Prometheus | — (в Block 2 мониторинг на Azure Monitor/KQL) | Всё → Part C |
-| ELK Stack | — (в Block 2 и 4 логи в Log Analytics) | Всё → Part D |
-| Анализ логов, ранние признаки проблем | Block 1 B, Block 2 D (KQL, алерты), Block 4 C5 | Алерты на очередь, латентность и долю ошибок раньше жалоб клиентов → Part C; корреляция по business key → Part D |
-| Базовый SQL | Block 4 A2 (только пользователь в Azure SQL); SQL-практикум из плана CSMS | Запросы для расследования, диалект PostgreSQL/Oracle → Part B |
-| Git, GitHub | Репозитории ops-katas, Azure Repos в Block 2 C | Git как инструмент расследования: log, blame, bisect, revert → Part E |
-| Jira и Confluence | — | Всё → Part F |
-| Changes, requests, alerts, incidents | Алерты в Block 2 D, разбор инцидентов в Block 1/2/4 | ITIL-процесс в тикет-системе: incident, service request, change → Part F |
-| On-call по инцидентам | — | Всё → Part H (симуляция дежурства) |
-| База знаний и документация | Постмортемы в Block 4 D; KB-статьи в плане полигона CSMS | Confluence: runbook, KB-статья, шаблон постмортема → Part F |
-| Работа с аналитиками, архитекторами, dev, QA | — (косвенно опыт Sitecore) | Эскалация в L3 с шагами воспроизведения → Part F; истории для интервью → Part H |
-| Банковские системы и процессы | — | Процесс платежа с AML в Part A; домен (СЭП, карты, сверки, финмониторинг) → Part H |
+| L2 application and software support | Block 1 Part B (pod triage), Block 2 Part E (Linux/Docker/Terraform), Block 4 Part D (.NET + Azure incidents) | No BPM/Java application → Part A, Part G |
+| Hands-on Camunda | — | Everything → Part A, B, G; Camunda 8 for general understanding |
+| Grafana, Prometheus | — (Block 2 monitoring is on Azure Monitor/KQL) | Everything → Part C |
+| ELK Stack | — (Blocks 2 and 4 keep logs in Log Analytics) | Everything → Part D |
+| Log analysis, early warning signs | Block 1 B, Block 2 D (KQL, alerts), Block 4 C5 | Alerts on queue, latency and error ratio before customers complain → Part C; correlation by business key → Part D |
+| Basic SQL | Block 4 A2 (only a user in Azure SQL); the SQL practicum from the CSMS plan | Investigation queries, the PostgreSQL/Oracle dialect → Part B |
+| Git, GitHub | The ops-katas repositories, Azure Repos in Block 2 C | Git as an investigation tool: log, blame, bisect, revert → Part E |
+| Jira and Confluence | — | Everything → Part F |
+| Changes, requests, alerts, incidents | Alerts in Block 2 D, incident analysis in Blocks 1/2/4 | The ITIL process in a ticketing system: incident, service request, change → Part F |
+| On-call for incidents | — | Everything → Part H (on-call simulation) |
+| Knowledge base and documentation | Postmortems in Block 4 D; KB articles in the CSMS testbed plan | Confluence: runbook, KB article, postmortem template → Part F |
+| Working with analysts, architects, dev, QA | — (indirectly the Sitecore experience) | Escalation to L3 with reproduction steps → Part F; interview stories → Part H |
+| Banking systems and processes | — | A payment process with AML in Part A; the domain (interbank payments, cards, reconciliation, financial monitoring) → Part H |
 
-Из стека банка Kubernetes закрывает Block 1. Kafka в вакансии не требуется: она есть в плане полигона CSMS, к ней можно вернуться позже. Основной язык банка Java, поэтому чтение Java stack trace входит в Part D.
+From the bank's stack, Kubernetes is covered by Block 1. Kafka is not required for the role: it is in the CSMS testbed plan and can wait. The bank's main language is Java, so reading Java stack traces is part of Part D.
 
-## План и часы
+## Plan and hours
 
-Общий объём 42,5 часа обязательной работы (37 новых + 5,5 повторения) и 2 часа опционально. При 3 часах в день это около 15 рабочих дней, то есть три недели.
+In total 42.5 hours of required work (37 new + 5.5 review) and 2 optional hours. At 3 hours a day that is about 15 working days, or three weeks.
 
-| # | Что делаем | Источник | Часы | Неделя | Результат |
+| # | What we do | Source | Hours | Week | Result |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Поднять среду: compose, BPMN, воркер, проверка сервисов | Block 5 · Среда | 2 | 1 | 8 контейнеров в статусе healthy/running |
-| 2 | Camunda 7: процесс платежа, Cockpit, REST, инциденты, ретраи | Block 5 · Part A | 5 | 1 | Умеешь найти инцидент, понять причину и перезапустить шаг |
-| 3 | SQL по таблицам движка | Block 5 · Part B | 3 | 1 | 7 своих запросов для расследования в репозитории |
-| 4 | Prometheus и Grafana: дашборд и 5 алертов | Block 5 · Part C | 5 | 1 | Дашборд на 6 панелей, алерты срабатывают в учениях |
-| 5 | ELK: доставка логов, KQL, Java stack trace | Block 5 · Part D | 5 | 2 | Сохранённые запросы в Kibana и дашборд ошибок |
-| 6 | Git: найти коммит-виновник, revert, PR | Block 5 · Part E | 2 | 2 | PR с revert и описанием влияния |
-| 7 | Jira Service Management и Confluence | Block 5 · Part F | 4 | 2 | Инцидент, эскалация в L3, change, KB-статья, постмортем |
-| 8 | Учения: 9 сценариев сломай → почини → задокументируй | Block 5 · Part G | 6 | 2 | 9 тикетов и 3 постмортема |
-| 9 | On-call симуляция, банковский домен, вопросы интервью | Block 5 · Part H | 5 | 3 | 2 смены дежурства, ответы на 12 вопросов вслух на английском |
-| 10 | Повтор: K8s-триаж (4 сценария) | Block 1 · Part B | 2 | 3 | Без подсказок за 10 минут на сценарий |
-| 11 | Повтор: инциденты Linux/Docker (диск, Traefik, Keycloak) | Block 2 · Part E | 2 | 3 | То же |
-| 12 | Повтор: инциденты и постмортемы на .NET + Service Bus | Block 4 · Part D | 1,5 | 3 | Одна история для интервью про DLQ |
-| 13 | Camunda 8: c8run, Operate, метрики (опционально) | Block 5 · Camunda 8 | 2 | 3 | Можешь сравнить C7 и C8 в ответе на интервью |
+| 1 | Set up the environment: compose, BPMN, worker, service checks | Block 5 · Environment | 2 | 1 | 8 containers healthy/running |
+| 2 | Camunda 7: payment process, Cockpit, REST, incidents, retries | Block 5 · Part A | 5 | 1 | You can find an incident, understand the cause and restart the step |
+| 3 | SQL on the engine tables | Block 5 · Part B | 3 | 1 | 7 of your own investigation queries in the repository |
+| 4 | Prometheus and Grafana: a dashboard and 5 alerts | Block 5 · Part C | 5 | 1 | A 6-panel dashboard, alerts fire in the drills |
+| 5 | ELK: log shipping, KQL, Java stack traces | Block 5 · Part D | 5 | 2 | Saved Kibana queries and an error dashboard |
+| 6 | Git: find the culprit commit, revert, PR | Block 5 · Part E | 2 | 2 | A PR with the revert and an impact description |
+| 7 | Jira Service Management and Confluence | Block 5 · Part F | 4 | 2 | Incident, L3 escalation, change, KB article, postmortem |
+| 8 | Drills: 9 scenarios break → fix → document | Block 5 · Part G | 6 | 2 | 9 tickets and 3 postmortems |
+| 9 | On-call simulation, banking domain, interview questions | Block 5 · Part H | 5 | 3 | 2 on-call shifts, answers to 12 questions out loud in English |
+| 10 | Review: K8s triage (4 scenarios) | Block 1 · Part B | 2 | 3 | Without hints, 10 minutes per scenario |
+| 11 | Review: Linux/Docker incidents (disk, Traefik, Keycloak) | Block 2 · Part E | 2 | 3 | Same |
+| 12 | Review: incidents and postmortems on .NET + Service Bus | Block 4 · Part D | 1.5 | 3 | One interview story about the DLQ |
+| 13 | Camunda 8: c8run, Operate, metrics (optional) | Block 5 · Camunda 8 | 2 | 3 | You can compare C7 and C8 in an interview answer |
 
-Если собеседование назначат раньше, сократи до 1, 2, 4, 5, 7 и 9: это 26 часов и все требования, на которых чаще всего проверяют. Block 3 (Asterisk) к этой вакансии не относится.
+If the interview comes earlier, cut down to 1, 2, 4, 5, 7 and 9: that is 26 hours and all the requirements that get tested most. Block 3 (Asterisk) is not relevant to this role.
 
-## Среда
+## Environment
 
-Весь стенд поднимается одной командой `docker compose up -d --build` и занимает около 5 ГБ памяти. Что внутри: процесс перевода денег в Camunda 7 на PostgreSQL; Python-воркер выполняет шаги и отдаёт метрики в Prometheus и JSON-логи в ELK.
+The whole stand starts with one command, `docker compose up -d --build`, and takes about 5 GB of memory. What's inside: a money transfer process in Camunda 7 on PostgreSQL; a Python worker executes the steps and exposes metrics to Prometheus and JSON logs to ELK.
 
-| Сервис | Порт | Вход | Зачем |
+| Service | Port | Login | Purpose |
 | --- | --- | --- | --- |
 | camunda (Camunda 7.24 Run) | 8080 | http://localhost:8080/camunda/app/ · demo / demo | Cockpit, Tasklist, REST `/engine-rest` |
-| postgres | 5432 | camunda / camunda | База движка, Part B |
-| worker | 8000 | http://localhost:8000/metrics | Выполняет external tasks, метрики, логи |
-| traffic (профиль) | — | — | Фоновые платежи для Part C, G, H |
-| prometheus | 9090 | http://localhost:9090 | Метрики и алерты |
-| postgres-exporter | 9187 (внутри сети) | — | Метрики PostgreSQL |
-| grafana | 3000 | admin / admin | Дашборд |
-| elasticsearch · kibana · filebeat | 9200 · 5601 | http://localhost:5601 | Логи |
+| postgres | 5432 | camunda / camunda | Engine database, Part B |
+| worker | 8000 | http://localhost:8000/metrics | Executes external tasks, metrics, logs |
+| traffic (profile) | — | — | Background payments for Parts C, G, H |
+| prometheus | 9090 | http://localhost:9090 | Metrics and alerts |
+| postgres-exporter | 9187 (inside the network) | — | PostgreSQL metrics |
+| grafana | 3000 | admin / admin | Dashboard |
+| elasticsearch · kibana · filebeat | 9200 · 5601 | http://localhost:5601 | Logs |
 
-Camunda 7 Community Edition получила последний релиз 7.24 в октябре 2025 года, дальше обновлений для CE нет, а Enterprise поддерживается до апреля 2030. Банки часто живут на 7 и планируют переход на 8, поэтому основа лабы — 7, а в конце есть знакомство с 8.
+Camunda 7 Community Edition got its last release, 7.24, in October 2025; there are no further CE updates, while Enterprise is supported until April 2030. Banks often run 7 and plan a move to 8, so the lab is built on 7 with an introduction to 8 at the end.
 
-**Подготовка.** Docker Desktop: Settings → Resources → Memory не меньше 6 ГБ. Если Elasticsearch падает с `max virtual memory areas vm.max_map_count [65530] is too low`, выполни в PowerShell `wsl -d docker-desktop sysctl -w vm.max_map_count=262144` и перезапусти контейнер.
+**Preparation.** Docker Desktop: Settings → Resources → Memory at least 6 GB. If Elasticsearch fails with `max virtual memory areas vm.max_map_count [65530] is too low`, run `wsl -d docker-desktop sysctl -w vm.max_map_count=262144` in PowerShell and restart the container.
 
-**Папки** (PowerShell, внутри своего `ops-katas`):
+**Folders** (PowerShell, inside your `ops-katas`):
 
 ```powershell
-mkdir raif-lab; cd raif-lab
+mkdir bank-lab; cd bank-lab
 mkdir bpmn, worker, prometheus, filebeat, flags, logs\worker, logs\camunda, grafana\provisioning\datasources
 "logs/`nflags/*`n" | Out-File -Encoding ascii .gitignore
 ```
@@ -80,7 +80,7 @@ mkdir bpmn, worker, prometheus, filebeat, flags, logs\worker, logs\camunda, graf
 **`docker-compose.yml`:**
 
 ```yaml
-name: raif-lab
+name: bank-lab
 services:
   postgres:
     image: postgres:16
@@ -175,7 +175,7 @@ volumes:
   esdata:
 ```
 
-Security в Elasticsearch выключен намеренно: это локальный стенд. В банке ELK всегда с TLS и ролями, и на интервью стоит это сказать.
+Security in Elasticsearch is turned off on purpose: this is a local stand. In a bank ELK always runs with TLS and roles, and it is worth saying so in the interview.
 
 **`worker/requirements.txt`:**
 
@@ -195,7 +195,7 @@ COPY . .
 CMD ["python", "-u", "worker.py"]
 ```
 
-**`worker/aml.py`** — оценка риска вынесена отдельно, она понадобится в Part E:
+**`worker/aml.py`** — risk scoring lives in a separate module; you will need it in Part E:
 
 ```python
 def aml_score(counterparty: str, amount: int) -> int:
@@ -205,7 +205,7 @@ def aml_score(counterparty: str, amount: int) -> int:
     return 10 + amount % 50
 ```
 
-**`worker/worker.py`** — забирает задачи по трём топикам, пишет JSON-логи и метрики, раз в 15 с спрашивает у движка число инцидентов и очередь:
+**`worker/worker.py`** — fetches tasks for three topics, writes JSON logs and metrics, and every 15 s asks the engine for the incident count and the backlog:
 
 ```python
 import json, logging, os, threading, time
@@ -306,7 +306,7 @@ if __name__ == "__main__":
     work()
 ```
 
-**`worker/load.py`** — генератор платежей; запускается отдельным контейнером, поэтому работает даже при остановленном воркере:
+**`worker/load.py`** — a payment generator; it runs as a separate container, so it works even when the worker is stopped:
 
 ```python
 import argparse, random, uuid
@@ -348,7 +348,7 @@ scrape_configs:
     static_configs: [{targets: ["localhost:9090"]}]
 ```
 
-**`prometheus/alerts.yml`** (разбор в Part C):
+**`prometheus/alerts.yml`** (explained in Part C):
 
 ```yaml
 groups:
@@ -393,7 +393,7 @@ datasources:
     isDefault: true
 ```
 
-**`filebeat/filebeat.yml`** — воркер пишет JSON, Camunda пишет текст с многострочными Java stack traces:
+**`filebeat/filebeat.yml`** — the worker writes JSON, Camunda writes text with multi-line Java stack traces:
 
 ```yaml
 filebeat.inputs:
@@ -427,7 +427,7 @@ setup.template.pattern: "payments-*"
 setup.ilm.enabled: false
 ```
 
-**Запуск и проверка:**
+**Start and check:**
 
 ```powershell
 docker compose up -d --build
@@ -435,17 +435,17 @@ docker compose ps
 curl.exe -s http://localhost:8080/engine-rest/engine
 ```
 
-Ожидаемо: все сервисы `running`, postgres `healthy`, движок отвечает `[{"name":"default"}]`. Camunda стартует 30–60 секунд; пока она не готова, воркер пишет `engine unreachable` — это нормально. На http://localhost:9090/targets все три цели `UP`. Если Camunda не может писать в `logs/camunda` (бывает на Linux), выполни `chmod 777 logs/camunda`.
+Expected: all services `running`, postgres `healthy`, the engine answers `[{"name":"default"}]`. Camunda takes 30–60 seconds to start; until it is ready the worker logs `engine unreachable`, which is normal. On http://localhost:9090/targets all three targets are `UP`. If Camunda can't write to `logs/camunda` (happens on Linux), run `chmod 777 logs/camunda`.
 
-## Part A — Camunda 7: процесс платежа, Cockpit, REST
+## Part A — Camunda 7: payment process, Cockpit, REST
 
-К концу части ты проводишь платёж через все шаги, видишь три типа инцидентов и для каждого знаешь правильное действие L2: перезапустить, исправить данные или эскалировать.
+By the end of this part you run a payment through all the steps, see three types of incidents and know the right L2 action for each: restart, fix the data or escalate.
 
-**Процесс.** Перевод проходит пять шагов. *Calculate fee* — выражение, выполняемое движком асинхронно (job). *Check limits*, *AML screening* и *Post to core banking* — external tasks, их забирает воркер. Если AML-скор 70 и выше, платёж уходит на ручную проверку комплаенсу (user task).
+**The process.** A transfer goes through five steps. *Calculate fee* is an expression the engine executes asynchronously (a job). *Check limits*, *AML screening* and *Post to core banking* are external tasks picked up by the worker. If the AML score is 70 or higher, the payment goes to compliance for manual review (a user task).
 
 ### A1. BPMN
 
-Сохрани как `bpmn/payment-transfer.bpmn`. Диаграмму (секция `BPMNDiagram`) можно открыть и поправить в бесплатном Camunda Modeler.
+Save it as `bpmn/payment-transfer.bpmn`. You can open and edit the diagram (the `BPMNDiagram` section) in the free Camunda Modeler.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -526,48 +526,48 @@ curl.exe -s http://localhost:8080/engine-rest/engine
 </bpmn:definitions>
 ```
 
-### A2. Деплой
+### A2. Deployment
 
 ```powershell
 curl.exe -s -F "deployment-name=payment-transfer" -F "deploy-changed-only=true" -F "data=@bpmn/payment-transfer.bpmn" http://localhost:8080/engine-rest/deployment/create
 ```
 
-В ответе есть `deployedProcessDefinitions` с ключом `payment-transfer:1:...`. В Cockpit (Processes) появится определение процесса с диаграммой. С `deploy-changed-only=true` повторный деплой того же файла не создаёт новую версию.
+The response contains `deployedProcessDefinitions` with the key `payment-transfer:1:...`. Cockpit (Processes) shows the process definition with its diagram. With `deploy-changed-only=true`, redeploying the same file doesn't create a new version.
 
-### A3. Счастливый путь
+### A3. The happy path
 
 ```powershell
 docker compose run --rm --no-deps worker python load.py 1 --amount 15000 --cp "Kyiv Retail"
 docker compose logs worker --tail 10
 ```
 
-В логах воркера три строки `task completed` с одним `businessKey`. В Cockpit экземпляра уже нет: Cockpit Community показывает только **живые** экземпляры. Завершённый платёж ищи в истории:
+The worker logs show three `task completed` lines with the same `businessKey`. The instance is already gone from Cockpit: Cockpit Community shows only **running** instances. Look for the completed payment in history:
 
 ```powershell
 irm "http://localhost:8080/engine-rest/history/process-instance?processInstanceBusinessKey=TX-XXXXXXXX"
-irm "http://localhost:8080/engine-rest/history/variable-instance?processInstanceId=<id из ответа выше>" | ft name, type, value
+irm "http://localhost:8080/engine-rest/history/variable-instance?processInstanceId=<id from the response above>" | ft name, type, value
 ```
 
-### A4. Ручная проверка комплаенса
+### A4. Manual compliance review
 
 ```powershell
 docker compose run --rm --no-deps worker python load.py 1 --amount 2400 --cp "ACME Offshore Ltd"
 ```
 
-Экземпляр остановится на *Manual review*: в Cockpit жетон стоит на user task. Открой Tasklist (http://localhost:8080/camunda/app/tasklist), задача назначена на demo. Нажми **Complete**, и платёж пройдёт дальше. Это wait state: движок фиксирует транзакцию и ждёт человека. Как раз у таких шагов больше всего вопросов «почему платёж висит».
+The instance stops at *Manual review*: in Cockpit the token sits on the user task. Open Tasklist (http://localhost:8080/camunda/app/tasklist); the task is assigned to demo. Press **Complete** and the payment moves on. This is a wait state: the engine commits the transaction and waits for a person. Exactly these steps raise the most "why is the payment stuck" questions.
 
-### A5. Три типа инцидентов
+### A5. Three types of incidents
 
-Инцидент в Camunda появляется, когда у шага кончились retries. Пока retries больше 0, движок или воркер повторяет сам, и в Cockpit ничего красного нет. Поэтому одних инцидентов для мониторинга мало (см. Part C).
+A Camunda incident appears when a step has run out of retries. While retries are above 0, the engine or the worker retries by itself and Cockpit shows nothing red. That is why incidents alone are not enough for monitoring (see Part C).
 
-**(a) failedExternalTask — внешняя система лежит.**
+**(a) failedExternalTask — an external system is down.**
 
 ```powershell
 New-Item -ItemType File flags\core_down
 docker compose run --rm --no-deps worker python load.py 3
 ```
 
-Через \~30 секунд (3 попытки с паузой 10 с) на *Post to core banking* появятся инциденты. В Cockpit: Processes → payment-transfer → красное число на шаге → вкладка **Incidents**: тип, сообщение `core banking timeout after 5000 ms`, время. Это техническая ошибка: данные верные, причина снаружи. Действие L2: убедиться, что core снова доступен, и вернуть retries **всем** таким задачам разом.
+After \~30 seconds (3 attempts with a 10 s pause) incidents appear on *Post to core banking*. In Cockpit: Processes → payment-transfer → the red number on the step → the **Incidents** tab: type, the message `core banking timeout after 5000 ms`, time. This is a technical error: the data is correct, the cause is outside. L2 action: make sure core banking is available again and give retries back to **all** such tasks at once.
 
 ```powershell
 Remove-Item flags\core_down
@@ -575,15 +575,15 @@ $body = @{ retries = 3; externalTaskQuery = @{ topicName = "post-transaction"; n
 irm -Method Put -Uri http://localhost:8080/engine-rest/external-task/retries -ContentType "application/json" -Body $body
 ```
 
-По одному это делается в Cockpit кнопкой **Increment number of retries** на инциденте. Добавь к инциденту аннотацию (иконка рядом с сообщением) с номером тикета: так коллега в следующей смене поймёт, кто и зачем трогал экземпляр.
+One at a time, you do this in Cockpit with the **Increment number of retries** button on the incident. Add an annotation to the incident (the icon next to the message) with the ticket number, so a colleague on the next shift understands who touched the instance and why.
 
-**(b) failedJob — ошибка в данных.**
+**(b) failedJob — a data error.**
 
 ```powershell
 docker compose run --rm --no-deps worker python load.py 2 --no-fee
 ```
 
-*Calculate fee* падает: в выражении нет переменной `feeRate`. Это **job** движка, воркер тут ни при чём. Открой инцидент в Cockpit и кликни сообщение: увидишь Java stack trace с `PropertyNotFoundException: Cannot resolve identifier 'feeRate'`. Перезапуск без исправления данных снова упадёт. Сначала добавь переменную (Cockpit → экземпляр → Variables → **Add variable**: `feeRate`, Double, `0.005`), потом верни retries. То же через REST:
+*Calculate fee* fails: the expression has no `feeRate` variable. This is an engine **job**; the worker has nothing to do with it. Open the incident in Cockpit and click the message: you will see a Java stack trace with `PropertyNotFoundException: Cannot resolve identifier 'feeRate'`. Restarting without fixing the data fails again. First add the variable (Cockpit → instance → Variables → **Add variable**: `feeRate`, Double, `0.005`), then give retries back. The same through REST:
 
 ```powershell
 $pi = "<processInstanceId>"
@@ -592,44 +592,44 @@ $job = (irm "http://localhost:8080/engine-rest/job?processInstanceId=$pi")[0].id
 irm -Method Put -Uri "http://localhost:8080/engine-rest/job/$job/retries" -ContentType "application/json" -Body '{"retries":1}'
 ```
 
-В банке правка данных в платеже руками почти всегда идёт через тикет с подтверждением (принцип четырёх глаз). На интервью сначала скажи это, потом объясняй, как это делается технически.
+In a bank, editing payment data by hand almost always goes through a ticket with approval (the four-eyes principle). In the interview, say that first, then explain how it is done technically.
 
-**(c) Бизнес-отказ, оформленный как техническая ошибка.**
+**(c) A business rejection modelled as a technical error.**
 
 ```powershell
 docker compose run --rm --no-deps worker python load.py 1 --amount 2000000
 ```
 
-*Check limits* падает три раза и даёт инцидент. Retry бесполезен: сумма не изменится. Это дефект дизайна. Отказ по лимиту должен быть BPMN error с граничным событием, которое ведёт к ветке «Reject transfer», а не к инциденту. Действие L2: не перезапускать, оформить баг на команду (Part F), а экземпляр отменить по процедуре — Cockpit → **Cancel** с причиной или `DELETE /process-instance/{id}`.
+*Check limits* fails three times and raises an incident. Retrying is useless: the amount won't change. This is a design defect. A limit rejection should be a BPMN error with a boundary event leading to a "Reject transfer" branch, not an incident. L2 action: don't restart; file a bug for the team (Part F) and cancel the instance by procedure — Cockpit → **Cancel** with a reason, or `DELETE /process-instance/{id}`.
 
-### A6. REST-шпаргалка для L2
+### A6. REST cheat sheet for L2
 
-| Вопрос | Запрос |
+| Question | Request |
 | --- | --- |
-| Движок жив? | `GET /engine-rest/engine` |
-| Какая версия процесса активна? | `GET /process-definition?key=payment-transfer&latestVersion=true` |
-| Найти платёж по business key | `GET /process-instance?businessKey=TX-...` |
-| Где сейчас стоит экземпляр? | `GET /process-instance/{id}/activity-instances` |
-| Переменные экземпляра | `GET /process-instance/{id}/variables` |
-| Все инциденты данного типа | `GET /incident?incidentType=failedExternalTask` |
-| External tasks без retries | `GET /external-task?noRetriesLeft=true` |
-| Вернуть retries | `PUT /external-task/{id}/retries` · `PUT /job/{id}/retries` |
-| Завершённые платежи | `GET /history/process-instance?processInstanceBusinessKey=TX-...` |
-| Отменить экземпляр | `DELETE /process-instance/{id}` |
+| Is the engine alive? | `GET /engine-rest/engine` |
+| Which process version is active? | `GET /process-definition?key=payment-transfer&latestVersion=true` |
+| Find a payment by business key | `GET /process-instance?businessKey=TX-...` |
+| Where is the instance now? | `GET /process-instance/{id}/activity-instances` |
+| Instance variables | `GET /process-instance/{id}/variables` |
+| All incidents of a given type | `GET /incident?incidentType=failedExternalTask` |
+| External tasks with no retries left | `GET /external-task?noRetriesLeft=true` |
+| Give retries back | `PUT /external-task/{id}/retries` · `PUT /job/{id}/retries` |
+| Completed payments | `GET /history/process-instance?processInstanceBusinessKey=TX-...` |
+| Cancel an instance | `DELETE /process-instance/{id}` |
 
-**Что спросят на интервью**
+**What the interview will ask**
 
-- External task против Java delegate: воркер отделён от движка, пишется на любом языке, масштабируется отдельно, а падение воркера не роняет движок.
-- Wait states и async continuations: движок коммитит транзакцию на user task, receive task, таймере и `asyncBefore/asyncAfter`. Ошибка после последнего коммита откатывает экземпляр к нему.
-- Job executor и retries: по умолчанию 3 попытки, цикл задаётся `camunda:failedJobRetryTimeCycle`, например `R5/PT5M`.
-- `OptimisticLockingException` в логах: две транзакции меняли один экземпляр; движок повторит сам, обычно это не инцидент.
-- `historyTimeToLive` и history cleanup: без них таблицы `ACT_HI_*` растут бесконечно; с 7.20 деплой без TTL по умолчанию отклоняется (это учение G6).
+- External task vs Java delegate: the worker is separate from the engine, can be written in any language, scales separately, and a worker crash doesn't bring the engine down.
+- Wait states and async continuations: the engine commits the transaction at a user task, receive task, timer and `asyncBefore/asyncAfter`. An error after the last commit rolls the instance back to it.
+- Job executor and retries: 3 attempts by default; the cycle is set with `camunda:failedJobRetryTimeCycle`, for example `R5/PT5M`.
+- `OptimisticLockingException` in the logs: two transactions changed the same instance; the engine retries by itself, usually not an incident.
+- `historyTimeToLive` and history cleanup: without them the `ACT_HI_*` tables grow forever; since 7.20 a deployment without a TTL is rejected by default (this is drill G6).
 
-## Part B — SQL по таблицам движка
+## Part B — SQL on the engine tables
 
-К концу части у тебя файл `sql/investigate.sql` с запросами, которые отвечают на вопросы L2 без Cockpit: что упало, что застряло, где медленно, кого задело. Это и есть «базовый SQL» из вакансии, только на реальной схеме.
+By the end of this part you have a `sql/investigate.sql` file with queries that answer L2 questions without Cockpit: what failed, what is stuck, where it is slow, who is affected. This is the "basic SQL" from the role, on a real schema.
 
-**Подключение:**
+**Connecting:**
 
 ```powershell
 docker compose exec postgres psql -U camunda -d camunda
@@ -639,11 +639,11 @@ docker compose exec postgres psql -U camunda -d camunda
 \dt act_*
 ```
 
-Префиксы таблиц: `ACT_RE_*` — развёрнутые процессы, `ACT_RU_*` — то, что выполняется сейчас, `ACT_HI_*` — история, `ACT_GE_*` — общие данные (stack traces, файлы), `ACT_ID_*` — пользователи. Перед запросами запусти фон: `docker compose run --rm --no-deps worker python load.py 30`, плюс несколько платежей с `--no-fee` и `--cp "ACME Offshore Ltd"`.
+Table prefixes: `ACT_RE_*` — deployed processes, `ACT_RU_*` — what is running now, `ACT_HI_*` — history, `ACT_GE_*` — shared data (stack traces, files), `ACT_ID_*` — users. Before the queries, start background load: `docker compose run --rm --no-deps worker python load.py 30`, plus a few payments with `--no-fee` and `--cp "ACME Offshore Ltd"`.
 
-**Главное правило: только SELECT.** Состояние движка меняют через REST или Cockpit. Прямой `UPDATE ACT_RU_*` обходит кэш и логику движка и может сломать экземпляр насовсем. На интервью это хороший признак зрелости.
+**The main rule: SELECT only.** Engine state is changed through REST or Cockpit. A direct `UPDATE ACT_RU_*` bypasses the engine's cache and logic and can break an instance for good. Saying this in an interview is a good sign of maturity.
 
-**B1. Открытые инциденты с бизнес-ключом платежа:**
+**B1. Open incidents with the payment's business key:**
 
 ```sql
 SELECT i.incident_type_, i.activity_id_, i.incident_timestamp_,
@@ -653,7 +653,7 @@ JOIN act_ru_execution e ON e.id_ = i.proc_inst_id_
 ORDER BY i.incident_timestamp_ DESC;
 ```
 
-**B2. Очередь external tasks по топикам:**
+**B2. The external task backlog by topic:**
 
 ```sql
 SELECT topic_name_,
@@ -664,9 +664,9 @@ FROM act_ru_ext_task
 GROUP BY topic_name_;
 ```
 
-Много `total`, мало `locked` — задачи никто не забирает (воркер лежит или не подписан на топик). Много `no_retries` — это инциденты.
+A high `total` with a low `locked` means nobody picks the tasks up (the worker is down or not subscribed to the topic). A high `no_retries` means incidents.
 
-**B3. Упавшие jobs и их stack trace:**
+**B3. Failed jobs and their stack traces:**
 
 ```sql
 SELECT j.id_, j.retries_, j.exception_msg_,
@@ -676,7 +676,7 @@ LEFT JOIN act_ge_bytearray b ON b.id_ = j.exception_stack_id_
 WHERE j.retries_ = 0;
 ```
 
-**B4. Платежи, которые ждут человека, и сколько ждут:**
+**B4. Payments waiting for a person, and for how long:**
 
 ```sql
 SELECT t.name_, t.assignee_, e.business_key_,
@@ -686,7 +686,7 @@ JOIN act_ru_execution e ON e.id_ = t.proc_inst_id_
 ORDER BY t.create_time_;
 ```
 
-**B5. Переменные платежа по business key:**
+**B5. Payment variables by business key:**
 
 ```sql
 SELECT name_, type_, text_, long_, double_
@@ -695,7 +695,7 @@ WHERE proc_inst_id_ = (SELECT proc_inst_id_ FROM act_ru_execution
                        WHERE business_key_ = 'TX-XXXXXXXX' LIMIT 1);
 ```
 
-**B6. Самые медленные шаги по истории:**
+**B6. The slowest steps by history:**
 
 ```sql
 SELECT act_id_, count(*) AS runs,
@@ -707,9 +707,9 @@ GROUP BY act_id_
 ORDER BY avg_s DESC;
 ```
 
-*Manual review* будет на первом месте, и это нормально: там ждёт человек. Если наверху *AML screening*, значит тормозит воркер или внешний сервис (учение G3).
+*Manual review* will be first, and that is normal: a person waits there. If *AML screening* is at the top, the worker or an external service is slow (drill G3).
 
-**B7. Пропускная способность по часам:**
+**B7. Throughput by hour:**
 
 ```sql
 SELECT date_trunc('hour', start_time_) AS hour,
@@ -721,7 +721,7 @@ WHERE proc_def_key_ = 'payment-transfer'
 GROUP BY 1 ORDER BY 1 DESC;
 ```
 
-**B8. Оценка влияния: офшорные платежи, прошедшие без ручной проверки** (понадобится в Part E и G9):
+**B8. Impact assessment: offshore payments that went through without manual review** (needed in Part E and G9):
 
 ```sql
 SELECT p.business_key_, p.start_time_
@@ -733,179 +733,179 @@ WHERE NOT EXISTS (SELECT 1 FROM act_hi_actinst a
   AND p.end_time_ IS NOT NULL;
 ```
 
-Сейчас запрос должен вернуть 0 строк. После «плохого» коммита в Part E он покажет, сколько платежей ушло без контроля комплаенса. Именно эту цифру спрашивают первой.
+Right now the query should return 0 rows. After the "bad" commit in Part E it shows how many payments went through without a compliance check. That is the number people ask for first.
 
-**B9. Здоровье самой базы:**
+**B9. Health of the database itself:**
 
 ```sql
--- что выполняется прямо сейчас и чего ждёт
+-- what is running right now and what it waits for
 SELECT pid, state, wait_event_type, date_trunc('second', now() - query_start) AS running, left(query, 70)
 FROM pg_stat_activity WHERE state <> 'idle' ORDER BY running DESC NULLS LAST;
 
--- самые большие таблицы движка
+-- the largest engine tables
 SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size
 FROM pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;
 ```
 
-На живой системе в топе почти всегда `act_hi_*` и `act_ge_bytearray`. Значит, history cleanup не настроен или не успевает.
+On a live system the top is almost always `act_hi_*` and `act_ge_bytearray`. That means history cleanup is not configured or can't keep up.
 
-**Те же запросы в Oracle** (основная БД многих банков, ты с ней работал): имена таблиц те же, только в верхнем регистре (`ACT_RU_INCIDENT`). `LIMIT 1` → `FETCH FIRST 1 ROWS ONLY`, `now()` → `SYSTIMESTAMP`. `count(*) FILTER (WHERE ...)` → `SUM(CASE WHEN ... THEN 1 ELSE 0 END)`. Stack trace из BLOB: `UTL_RAW.CAST_TO_VARCHAR2(DBMS_LOB.SUBSTR(bytes_, 2000, 1))`. Перепиши B2 и B3 под Oracle на бумаге: такие вопросы задают на собеседованиях.
+**The same queries in Oracle** (the main database at many banks, and one you have worked with): the table names are the same, only in upper case (`ACT_RU_INCIDENT`). `LIMIT 1` → `FETCH FIRST 1 ROWS ONLY`, `now()` → `SYSTIMESTAMP`. `count(*) FILTER (WHERE ...)` → `SUM(CASE WHEN ... THEN 1 ELSE 0 END)`. A stack trace from a BLOB: `UTL_RAW.CAST_TO_VARCHAR2(DBMS_LOB.SUBSTR(bytes_, 2000, 1))`. Rewrite B2 and B3 for Oracle on paper: interviews ask such questions.
 
-## Part C — Prometheus и Grafana: ранние признаки
+## Part C — Prometheus and Grafana: early signs
 
-К концу части у тебя дашборд из 6 панелей и 5 алертов. Ты на опыте увидишь главное: самые опасные сбои не дают ни одного инцидента и ни одной ошибки. Это и есть «выявлять ранние признаки до того, как проблема случится» из вакансии.
+By the end of this part you have a 6-panel dashboard and 5 alerts. You will see the main point first-hand: the most dangerous failures produce no incident and no error. This is the "spotting early warning signs before the problem happens" from the role.
 
-### C1. Фоновая нагрузка
+### C1. Background load
 
 ```powershell
 docker compose --profile traffic up -d traffic
 ```
 
-Каждые 30 секунд стартует 5 платежей. Платежи с офшорным контрагентом копятся в Tasklist; раз в день закрывай их пачкой или просто не обращай внимания. Остановить фон: `docker compose stop traffic`.
+Every 30 seconds 5 payments start. Payments with an offshore counterparty pile up in Tasklist; close them in a batch once a day or just ignore them. To stop the background load: `docker compose stop traffic`.
 
-### C2. PromQL в Prometheus
+### C2. PromQL in Prometheus
 
-Открой http://localhost:9090 → **Query** и выполни каждый запрос в режиме Graph.
+Open http://localhost:9090 → **Query** and run each query in Graph mode.
 
-| Вопрос | PromQL |
+| Question | PromQL |
 | --- | --- |
-| Кто жив? | `up` |
-| Сколько задач в секунду по топикам и результату | `sum by (topic, result) (rate(worker_tasks_total[5m]))` |
-| Доля ошибок | `sum by (topic) (rate(worker_tasks_total{result="error"}[5m])) / sum by (topic) (rate(worker_tasks_total[5m]))` |
-| p95 времени обработки | `histogram_quantile(0.95, sum by (le, topic) (rate(worker_task_duration_seconds_bucket[5m])))` |
-| Открытые инциденты | `camunda_open_incidents` |
-| Очередь без воркера | `camunda_external_tasks_backlog` |
-| Соединения к PostgreSQL | `sum by (state) (pg_stat_activity_count{datname="camunda"})` |
+| Who is alive? | `up` |
+| Tasks per second by topic and result | `sum by (topic, result) (rate(worker_tasks_total[5m]))` |
+| Error ratio | `sum by (topic) (rate(worker_tasks_total{result="error"}[5m])) / sum by (topic) (rate(worker_tasks_total[5m]))` |
+| p95 processing time | `histogram_quantile(0.95, sum by (le, topic) (rate(worker_task_duration_seconds_bucket[5m])))` |
+| Open incidents | `camunda_open_incidents` |
+| Backlog without a worker | `camunda_external_tasks_backlog` |
+| PostgreSQL connections | `sum by (state) (pg_stat_activity_count{datname="camunda"})` |
 
-Три типа метрик, которые надо уметь объяснить. **Counter** только растёт (`worker_tasks_total`), сам по себе бесполезен — смотрят на `rate()` или `increase()`. **Gauge** ходит вверх-вниз (`camunda_open_incidents`), смотрят значение как есть. **Histogram** — набор counter-ов по корзинам `_bucket{le=...}`, из них считают перцентили. Перцентиль приблизительный: точность зависит от границ корзин.
+Three metric types you need to be able to explain. A **counter** only grows (`worker_tasks_total`) and is useless on its own — you look at `rate()` or `increase()`. A **gauge** goes up and down (`camunda_open_incidents`); you read its value as is. A **histogram** is a set of counters per bucket `_bucket{le=...}`, from which percentiles are computed. A percentile is approximate: its accuracy depends on the bucket boundaries.
 
-### C3. Дашборд в Grafana
+### C3. A Grafana dashboard
 
-Зайди на http://localhost:3000 (admin / admin), Dashboards → New → Add visualization, источник Prometheus. Собери панели сам — именно так научишься читать чужие дашборды в банке.
+Go to http://localhost:3000 (admin / admin), Dashboards → New → Add visualization, data source Prometheus. Build the panels yourself — that is how you learn to read other people's dashboards at a bank.
 
-| Панель | Тип | Запрос и настройка |
+| Panel | Type | Query and settings |
 | --- | --- | --- |
-| Throughput | Time series | задачи/с по топикам, legend `{{topic}} {{result}}` |
-| Error ratio | Stat | доля ошибок без `by`, unit Percent (0.0-1.0), пороги: жёлтый 0.01, красный 0.1 |
-| p95 latency | Time series | p95 по топикам, unit seconds |
-| Backlog | Time series | `camunda_external_tasks_backlog`, линия порога 20 |
-| Open incidents | Stat | `sum(camunda_open_incidents)`, красный при больше 0 |
-| DB connections | Time series | соединения по state |
+| Throughput | Time series | tasks/s by topic, legend `{{topic}} {{result}}` |
+| Error ratio | Stat | the error ratio without `by`, unit Percent (0.0-1.0), thresholds: yellow 0.01, red 0.1 |
+| p95 latency | Time series | p95 by topic, unit seconds |
+| Backlog | Time series | `camunda_external_tasks_backlog`, threshold line at 20 |
+| Open incidents | Stat | `sum(camunda_open_incidents)`, red when above 0 |
+| DB connections | Time series | connections by state |
 
-Добавь переменную дашборда `topic` (Settings → Variables → Query: `label_values(worker_tasks_total, topic)`) и подставь `{topic=~"$topic"}` в запросы. Сохрани дашборд, экспортируй JSON (Share → Export) в `grafana/dashboards/payments.json` и закоммить.
+Add a dashboard variable `topic` (Settings → Variables → Query: `label_values(worker_tasks_total, topic)`) and put `{topic=~"$topic"}` into the queries. Save the dashboard, export the JSON (Share → Export) to `grafana/dashboards/payments.json` and commit it.
 
-### C4. Алерты
+### C4. Alerts
 
-Правила лежат в `prometheus/alerts.yml` (раздел «Среда»), состояние видно на http://localhost:9090/alerts. Алерт проходит состояния inactive → pending → firing. `for` задаёт, сколько условие должно держаться, чтобы одиночный всплеск не будил дежурного ночью. После правки файла: `curl.exe -X POST http://localhost:9090/-/reload`.
+The rules are in `prometheus/alerts.yml` (the Environment section); their state is at http://localhost:9090/alerts. An alert goes through inactive → pending → firing. `for` sets how long the condition must hold, so a single spike doesn't wake the on-call engineer at night. After editing the file: `curl.exe -X POST http://localhost:9090/-/reload`.
 
-| Алерт | Что ловит | Почему это ранний сигнал | Первое действие L2 |
+| Alert | What it catches | Why it is an early signal | First L2 action |
 | --- | --- | --- | --- |
-| WorkerDown | Воркер не отвечает на scrape | Платежи молча копятся, инцидентов нет | `docker compose ps`, логи воркера, рестарт |
-| CamundaIncidentsOpen | Шаги без retries | Сигнал скорее поздний: retries уже кончились | Cockpit → тип инцидента → Part A5 |
-| ExternalTaskBacklogGrowing | Задачи ждут дольше обычного | Клиенты ещё не заметили задержку | Жив ли воркер, не тормозит ли внешний сервис |
-| WorkerErrorRatioHigh | Больше 10% попыток падает | Ошибки идут до того, как кончатся retries | Логи в Kibana по `level: ERROR`, группировка по message |
-| AmlLatencyP95High | AML-шаг дольше 3 с | Деградация без единой ошибки | Связаться с владельцем AML-сервиса, следить за backlog |
+| WorkerDown | The worker doesn't answer the scrape | Payments pile up silently, there are no incidents | `docker compose ps`, worker logs, restart |
+| CamundaIncidentsOpen | Steps with no retries | Rather a late signal: the retries are already gone | Cockpit → incident type → Part A5 |
+| ExternalTaskBacklogGrowing | Tasks wait longer than usual | Customers haven't noticed the delay yet | Is the worker alive, is an external service slow |
+| WorkerErrorRatioHigh | More than 10% of attempts fail | Errors appear before the retries run out | Kibana logs by `level: ERROR`, grouped by message |
+| AmlLatencyP95High | The AML step takes longer than 3 s | Degradation without a single error | Contact the AML service owner, watch the backlog |
 
-### C5. Эксперимент: сбои без инцидентов
+### C5. Experiment: failures without incidents
 
-1. `docker compose stop worker`. Через \~1 минуту WorkerDown переходит в firing. В Cockpit ни одного инцидента, при этом B2 в SQL показывает растущий `total`. Метрика backlog пропала вместе с воркером: в лабе её отдаёт сам воркер. Урок: мониторинг не должен жить внутри того, что он мониторит. В проде метрики движка снимает отдельный экспортер или само приложение с движком (Spring Boot Actuator).
-2. `docker compose start worker`. Очередь разгребается; на Throughput виден всплеск, потом возврат к норме.
-3. `New-Item -ItemType File flags\aml_slow`. Через 5–7 минут срабатывает AmlLatencyP95High. Ошибок 0, инцидентов 0, падает только пропускная способность. Убери флаг: `Remove-Item flags\aml_slow`.
+1. `docker compose stop worker`. After \~1 minute WorkerDown goes to firing. Cockpit shows no incidents, yet B2 in SQL shows a growing `total`. The backlog metric disappeared together with the worker: in the lab the worker itself exposes it. The lesson: monitoring must not live inside what it monitors. In production the engine metrics come from a separate exporter or from the application embedding the engine (Spring Boot Actuator).
+2. `docker compose start worker`. The backlog drains; Throughput shows a spike, then a return to normal.
+3. `New-Item -ItemType File flags\aml_slow`. After 5–7 minutes AmlLatencyP95High fires. Zero errors, zero incidents, only throughput drops. Remove the flag: `Remove-Item flags\aml_slow`.
 
-Сделай скриншот дашборда в момент каждого сбоя: скриншоты пойдут в постмортемы в Part F.
+Take a dashboard screenshot at the moment of each failure: the screenshots go into the postmortems in Part F.
 
-**Что спросят на интервью**
+**What the interview will ask**
 
-- RED и USE. RED — Rate, Errors, Duration для сервисов. USE — Utilization, Saturation, Errors для ресурсов. Дашборд выше — это RED плюс насыщение очереди.
-- Почему алерт на симптом (латентность, доля ошибок) лучше алерта на причину (CPU 80%): симптом задевает клиента, а высокий CPU — не всегда.
-- Pull-модель Prometheus: он сам ходит за метриками, поэтому `up == 0` бесплатно даёт проверку доступности. Для коротких batch-задач есть Pushgateway.
-- Высокая кардинальность: нельзя класть `businessKey` или ID клиента в лейблы, каждая комбинация — отдельный временной ряд. Такие детали живут в логах (Part D).
-- `lockDuration` external task должен быть больше времени обработки пачки. Иначе блокировка истечёт и задачу может забрать другой воркер, то есть будет двойная обработка. Поэтому шаг проводки платежа обязан быть идемпотентным.
+- RED and USE. RED is Rate, Errors, Duration for services. USE is Utilization, Saturation, Errors for resources. The dashboard above is RED plus queue saturation.
+- Why an alert on a symptom (latency, error ratio) is better than an alert on a cause (CPU 80%): the symptom affects the customer, high CPU doesn't always.
+- Prometheus's pull model: it fetches the metrics itself, so `up == 0` gives you an availability check for free. For short batch jobs there is the Pushgateway.
+- High cardinality: you can't put `businessKey` or a customer ID into labels, each combination is a separate time series. Such details live in the logs (Part D).
+- The external task `lockDuration` must be longer than the time it takes to process a batch. Otherwise the lock expires and another worker can pick the task up, which means double processing. That is why the payment posting step has to be idempotent.
 
-## Part D — ELK: логи, корреляция, Java stack traces
+## Part D — ELK: logs, correlation, Java stack traces
 
-К концу части ты по одному business key собираешь в Kibana всю историю платежа и читаешь Java stack trace так же уверенно, как .NET. Метрики говорят, что что-то не так; логи говорят, что именно и с каким платежом.
+By the end of this part you use one business key to pull the whole history of a payment together in Kibana, and you read a Java stack trace as confidently as a .NET one. Metrics say something is wrong; logs say what exactly and with which payment.
 
-### D1. Логи доходят до Elasticsearch
+### D1. Logs reach Elasticsearch
 
 ```powershell
 docker compose logs filebeat --tail 20
 curl.exe -s "http://localhost:9200/_cat/indices/*payments*?v"
 ```
 
-Должен появиться индекс с `payments` в имени (Filebeat 8 создаёт data stream, поэтому реальный индекс называется `.ds-payments-...`). Если индекса нет: в логах Filebeat ищи `Connection refused` (Elasticsearch ещё стартует) или `no such file` (не те пути в `filebeat.yml`).
+An index with `payments` in its name should appear (Filebeat 8 creates a data stream, so the actual index is named `.ds-payments-...`). If there is no index: look in the Filebeat logs for `Connection refused` (Elasticsearch is still starting) or `no such file` (wrong paths in `filebeat.yml`).
 
-### D2. Data view и Discover
+### D2. Data view and Discover
 
-Kibana (http://localhost:5601) → Stack Management → **Data Views** → Create: имя `payments`, index pattern `payments-*`, timestamp `@timestamp`. Затем Discover, интервал Last 1 hour. Добавь колонки `service`, `level`, `topic`, `businessKey`, `message`.
+Kibana (http://localhost:5601) → Stack Management → **Data Views** → Create: name `payments`, index pattern `payments-*`, timestamp `@timestamp`. Then Discover, time range Last 1 hour. Add the columns `service`, `level`, `topic`, `businessKey`, `message`.
 
-### D3. KQL-запросы
+### D3. KQL queries
 
-| Задача | KQL |
+| Task | KQL |
 | --- | --- |
-| Все ошибки воркера | `service : "payment-worker" and level : "ERROR"` |
-| История одного платежа | `businessKey : "TX-XXXXXXXX"` |
-| Таймауты core banking | `service : "payment-worker" and message : "core banking timeout"` |
-| Проблемы на шаге проводки, кроме INFO | `topic : "post-transaction" and not level : "INFO"` |
-| Исключения движка | `service : "camunda" and message : "Exception"` |
-| Падения пула соединений к БД | `service : "camunda" and message : "HikariPool"` |
+| All worker errors | `service : "payment-worker" and level : "ERROR"` |
+| The history of one payment | `businessKey : "TX-XXXXXXXX"` |
+| Core banking timeouts | `service : "payment-worker" and message : "core banking timeout"` |
+| Problems on the posting step, except INFO | `topic : "post-transaction" and not level : "INFO"` |
+| Engine exceptions | `service : "camunda" and message : "Exception"` |
+| Database connection pool failures | `service : "camunda" and message : "HikariPool"` |
 
-Сохрани каждый запрос (Save → имя) — это твой набор для смены. `message` — полнотекстовое поле, по нему ищут; `level`, `topic`, `businessKey` — keyword-поля, по ним фильтруют и строят графики.
+Save each query (Save → name): this is your set for a shift. `message` is a full-text field that you search; `level`, `topic`, `businessKey` are keyword fields that you filter and chart by.
 
-### D4. Дашборд логов
+### D4. A log dashboard
 
-Visualize → **Lens**: (1) число записей во времени с разбивкой по `level`; (2) ошибки по `topic` (бар); (3) таблица последних ERROR с `businessKey` и `message`. Собери в дашборд «Payments logs». Агрегировать по `message` нельзя, это текстовое поле. Поэтому в хороших логах есть код ошибки отдельным keyword-полем.
+Visualize → **Lens**: (1) record count over time split by `level`; (2) errors by `topic` (bar); (3) a table of the latest ERRORs with `businessKey` and `message`. Put them on a "Payments logs" dashboard. You can't aggregate by `message`, it is a text field. That is why good logs carry an error code as a separate keyword field.
 
-### D5. Корреляция: от инцидента к логам
+### D5. Correlation: from an incident to the logs
 
-1. Сломай проводку (`New-Item -ItemType File flags\core_down`) и дождись инцидента в Cockpit.
-2. Возьми из Cockpit business key экземпляра (вкладка с информацией об экземпляре) и найди его в Kibana.
-3. Ты увидишь всю историю: `check-limits` и `aml-check` — `task completed`, потом три записи `task failed ... retries left 2 / 1 / 0` с интервалом 10 секунд.
-4. Убери флаг и верни retries (Part A5): появится `task completed` на `post-transaction`.
+1. Break posting (`New-Item -ItemType File flags\core_down`) and wait for the incident in Cockpit.
+2. Take the instance's business key from Cockpit (the instance information tab) and find it in Kibana.
+3. You will see the whole history: `check-limits` and `aml-check` — `task completed`, then three entries `task failed ... retries left 2 / 1 / 0` 10 seconds apart.
+4. Remove the flag and give the retries back (Part A5): `task completed` appears on `post-transaction`.
 
-Это типичный ответ L2 на вопрос «что случилось с платежом TX-...»: время каждой попытки, причина, кто и когда перезапустил. В банке вместо business key часто ищут по trace ID из OpenTelemetry (он есть в стеке банка) или по correlation ID из заголовка запроса.
+This is a typical L2 answer to "what happened to payment TX-...": the time of each attempt, the cause, who restarted it and when. In a bank, instead of the business key people often search by an OpenTelemetry trace ID (it is in the bank's stack) or by a correlation ID from the request header.
 
-### D6. Как читать Java stack trace
+### D6. How to read a Java stack trace
 
-Запусти `docker compose run --rm --no-deps worker python load.py 1 --no-fee` и найди в Kibana `service : "camunda" and message : "PropertyNotFoundException"`. Благодаря multiline-парсеру вся трасса — один документ.
+Run `docker compose run --rm --no-deps worker python load.py 1 --no-fee` and search Kibana for `service : "camunda" and message : "PropertyNotFoundException"`. Thanks to the multiline parser the whole trace is one document.
 
-1. Первая строка — тип исключения и сообщение верхнего уровня: часто это обёртка, например `ProcessEngineException` с кодом `ENGINE-xxxxx`.
-2. Иди вниз до последнего `Caused by:` — это корневая причина. Здесь — `PropertyNotFoundException: Cannot resolve identifier 'feeRate'`.
-3. Под каждым `Caused by:` найди первую строку `at ...` из кода приложения (в банке пакет вида `ua.bank...`, а не `org.camunda` или `org.springframework`). Это место, которое правит разработчик.
-4. `... 42 more` значит, что остальные кадры такие же, как выше, Java их не повторяет.
+1. The first line is the exception type and the top-level message: often a wrapper, for example `ProcessEngineException` with an `ENGINE-xxxxx` code.
+2. Go down to the last `Caused by:` — that is the root cause. Here it is `PropertyNotFoundException: Cannot resolve identifier 'feeRate'`.
+3. Under each `Caused by:` find the first `at ...` line from the application's code (at a bank a package like `ua.bank...`, not `org.camunda` or `org.springframework`). That is the place the developer fixes.
+4. `... 42 more` means the remaining frames are the same as above; Java doesn't repeat them.
 
-Сравнение с .NET: `Caused by:` в Java — это `InnerException` в .NET. Но в .NET `ToString()` печатает внешнее исключение первым, а внутренние через `--->` и `--- End of inner exception stack trace ---`, то есть корень приходится искать в середине вывода, а не в конце.
+Compared with .NET: Java's `Caused by:` is .NET's `InnerException`. But in .NET `ToString()` prints the outer exception first and the inner ones after `--->` and `--- End of inner exception stack trace ---`, so the root is found in the middle of the output, not at the end.
 
-Java-исключения, которые L2 должен узнавать в лицо:
+Java exceptions an L2 engineer should recognize on sight:
 
-| Исключение | Что обычно значит |
+| Exception | What it usually means |
 | --- | --- |
-| `NullPointerException` | Пришли неполные данные или баг; нужен payload и шаги воспроизведения для L3 |
-| `SQLTransientConnectionException` / `HikariPool ... Connection is not available` | Пул соединений исчерпан: медленные запросы, утечка соединений или БД недоступна |
-| `SocketTimeoutException` / `ConnectTimeoutException` | Внешняя система не отвечает или сеть; смотреть, у всех ли запросов или у части |
-| `OutOfMemoryError: Java heap space` | Мало heap или утечка; собрать heap dump до рестарта, если позволяет процедура |
-| `OptimisticLockingException` (Camunda) | Параллельное изменение экземпляра; движок повторит, это не инцидент, пока нет retries 0 |
-| `ProcessEngineException: ENGINE-xxxxx` | Ошибка движка; по коду ищется в документации Camunda |
+| `NullPointerException` | Incomplete data arrived or a bug; L3 needs the payload and reproduction steps |
+| `SQLTransientConnectionException` / `HikariPool ... Connection is not available` | The connection pool is exhausted: slow queries, a connection leak or the database is down |
+| `SocketTimeoutException` / `ConnectTimeoutException` | An external system doesn't respond, or the network; check whether all requests are affected or only some |
+| `OutOfMemoryError: Java heap space` | Too little heap or a leak; take a heap dump before restarting if the procedure allows |
+| `OptimisticLockingException` (Camunda) | Concurrent change of an instance; the engine retries, not an incident until retries reach 0 |
+| `ProcessEngineException: ENGINE-xxxxx` | An engine error; look the code up in the Camunda docs |
 
-**Что спросят на интервью**
+**What the interview will ask**
 
-- Beats против Logstash: Filebeat лёгкий и только доставляет, Logstash умеет сложный парсинг и обогащение, но тяжелее. Часто их ставят цепочкой Filebeat → Logstash → Elasticsearch.
-- Структурированные логи (JSON с `businessKey`, `traceId`, `errorCode`) против текста: по полям фильтруют и строят графики, текст — только полнотекстовый поиск.
-- Персональные данные в логах: номер карты, IBAN, ФИО логировать нельзя или только с маскированием (PCI DSS, требования НБУ). Увидел PAN в логах — это отдельный инцидент безопасности.
-- Место на диске Elasticsearch: при flood-stage watermark (по умолчанию 95%) индексы становятся read-only, логи перестают писаться. Хранение регулируют политиками ILM.
-- ELK против Loki: Loki индексирует только лейблы, а не текст, поэтому дешевле, но поиск по тексту медленнее.
+- Beats vs Logstash: Filebeat is lightweight and only ships; Logstash can do complex parsing and enrichment but is heavier. They are often chained Filebeat → Logstash → Elasticsearch.
+- Structured logs (JSON with `businessKey`, `traceId`, `errorCode`) vs text: fields can be filtered and charted, text allows only full-text search.
+- Personal data in logs: card numbers, IBANs and full names must not be logged, or only masked (PCI DSS, the central bank's requirements). A PAN spotted in the logs is a separate security incident.
+- Elasticsearch disk space: at the flood-stage watermark (95% by default) indexes become read-only and logs stop being written. Retention is managed with ILM policies.
+- ELK vs Loki: Loki indexes only labels, not the text, so it is cheaper, but text search is slower.
 
-## Part E — Git и GitHub: найти коммит-виновник
+## Part E — Git and GitHub: find the culprit commit
 
-К концу части ты находишь релиз, который сломал проверку комплаенса, оцениваешь влияние SQL-запросом и откатываешь через PR. L2 обычно не пишет фикс сам, но находит «что поменялось» и приходит в L3 с конкретным коммитом. Это сокращает разбор с часов до минут.
+By the end of this part you find the release that broke the compliance check, assess the impact with a SQL query and roll back through a PR. L2 usually doesn't write the fix, but finds "what changed" and comes to L3 with a specific commit. That cuts the analysis from hours to minutes.
 
-### E1. История из четырёх коммитов
+### E1. A four-commit history
 
-Если `raif-lab` ещё не в git, сделай первый коммит: `git add . ; git commit -m "Add payment lab"`. Дальше три коммита, как в обычном спринте:
+If `bank-lab` is not in git yet, make the first commit: `git add . ; git commit -m "Add payment lab"`. Then three commits, as in a normal sprint:
 
-1. В `worker.py` поменяй текст `task completed` на `task completed ok` → `git commit -am "Clarify worker log message"`.
-2. Замени `worker/aml.py` версией ниже → `git commit -am "Normalize counterparty names in AML scoring"`. Это и есть баг: строка приведена к нижнему регистру, а сравнение осталось с `"Offshore"`.
-3. В `worker.py` поменяй `"retryTimeout": 10000` на `15000` → `git commit -am "Increase retry timeout"`.
+1. In `worker.py` change the text `task completed` to `task completed ok` → `git commit -am "Clarify worker log message"`.
+2. Replace `worker/aml.py` with the version below → `git commit -am "Normalize counterparty names in AML scoring"`. This is the bug: the string is lower-cased, but the comparison still uses `"Offshore"`.
+3. In `worker.py` change `"retryTimeout": 10000` to `15000` → `git commit -am "Increase retry timeout"`.
 
 ```python
 def aml_score(counterparty: str, amount: int) -> int:
@@ -916,13 +916,13 @@ def aml_score(counterparty: str, amount: int) -> int:
     return 10 + amount % 50
 ```
 
-### E2. Инцидент
+### E2. The incident
 
-Выкати «релиз»: `docker compose up -d --build worker`, включи фон (`docker compose --profile traffic up -d traffic`) и подожди 10 минут. Алертов нет, ошибок нет, платежи проходят даже быстрее обычного. В Tasklist перестали появляться задачи на ручную проверку. Запрос B8 из Part B теперь возвращает строки: офшорные платежи ушли без контроля. В банке это инцидент высокой серьёзности: технически всё «зелёное», а регуляторный риск реальный.
+Roll out the "release": `docker compose up -d --build worker`, turn on the background load (`docker compose --profile traffic up -d traffic`) and wait 10 minutes. No alerts, no errors, payments go through even faster than usual. Manual review tasks have stopped appearing in Tasklist. Query B8 from Part B now returns rows: offshore payments went through without a check. At a bank this is a high-severity incident: technically everything is "green", but the regulatory risk is real.
 
-Ранний признак тут тоже был — не технический, а бизнесовый: доля платежей на ручной проверке упала до нуля. Запиши в постмортем как профилактику алерт на резкое изменение этой доли.
+There was an early sign here too — not a technical one but a business one: the share of payments in manual review dropped to zero. Add an alert on a sharp change in that share to the postmortem as a preventive action.
 
-### E3. Что поменялось
+### E3. What changed
 
 ```powershell
 git log --oneline --since="1 day ago"
@@ -932,11 +932,11 @@ git log -S "Offshore" --oneline
 git blame worker/aml.py
 ```
 
-`git log -S` (pickaxe) находит коммиты, где строка появилась или исчезла. `git blame` показывает, какой коммит последним трогал каждую строку. Между двумя релизами с тегами всё изменившееся покажет `git diff v1.4.0 v1.5.0 --stat`.
+`git log -S` (pickaxe) finds commits where a string appeared or disappeared. `git blame` shows which commit last touched each line. Between two tagged releases, `git diff v1.4.0 v1.5.0 --stat` shows everything that changed.
 
 ### E4. git bisect
 
-Когда коммитов много и непонятно, куда смотреть, bisect ищет коммит двоичным поиском. Сохрани проверку как `check_aml.py` в корне и не добавляй её в git: неотслеживаемый файл сохранится при переключениях.
+When there are many commits and it is unclear where to look, bisect finds the commit by binary search. Save the check as `check_aml.py` in the root and don't add it to git: an untracked file survives the checkouts.
 
 ```python
 import sys
@@ -948,26 +948,26 @@ sys.exit(0 if aml_score("ACME Offshore Ltd", 100) >= 70 else 1)
 ```powershell
 git bisect start
 git bisect bad HEAD
-git bisect good <hash коммита "Add payment lab">
+git bisect good <hash of the "Add payment lab" commit>
 git bisect run python check_aml.py
 git bisect reset
 ```
 
-Bisect напечатает `<hash> is the first bad commit` — это «Normalize counterparty names». Если на машине Python вызывается как `py`, подставь его. Вручную то же делают командами `git bisect good` / `git bisect bad` на каждом шаге.
+Bisect prints `<hash> is the first bad commit` — that is "Normalize counterparty names". If Python on your machine is called `py`, use that. By hand, you do the same with `git bisect good` / `git bisect bad` at each step.
 
-### E5. Откат через PR
+### E5. Rolling back through a PR
 
 ```powershell
 git switch -c hotfix/aml-offshore
-git revert <hash плохого коммита>
+git revert <hash of the bad commit>
 git push -u origin hotfix/aml-offshore
 ```
 
-`revert`, а не `reset`: история уже опубликована, и откат должен сам быть видимым коммитом. Открой PR на GitHub с описанием из пяти блоков: Problem, Impact (число платежей из B8), Root cause (коммит и строка), Fix, Verification. После мержа пересобери воркер и убедись, что B8 больше не растёт, а в Tasklist снова появляются задачи. Список business key из B8 уходит комплаенсу на ретроспективную проверку.
+`revert`, not `reset`: the history is already published, and the rollback must itself be a visible commit. Open a PR on GitHub with a five-part description: Problem, Impact (the number of payments from B8), Root cause (commit and line), Fix, Verification. After the merge, rebuild the worker and make sure B8 no longer grows and tasks appear in Tasklist again. The list of business keys from B8 goes to compliance for a retrospective review.
 
-### E6. Тест, чтобы не повторилось
+### E6. A test so it doesn't happen again
 
-В тот же PR добавь `tests/test_aml.py`:
+Add `tests/test_aml.py` to the same PR:
 
 ```python
 import pathlib, sys
@@ -981,7 +981,7 @@ def test_regular_counterparty_passes():
     assert aml_score("Kyiv Retail", 100) < 70
 ```
 
-И `.github/workflows/tests.yml` в корне репозитория. Если `raif-lab` лежит подпапкой в `ops-katas`, строка `working-directory` нужна; если это отдельный репозиторий, убери блок `defaults`:
+And `.github/workflows/tests.yml` in the repository root. If `bank-lab` is a subfolder of `ops-katas`, the `working-directory` line is needed; if it is a separate repository, remove the `defaults` block:
 
 ```yaml
 name: tests
@@ -991,7 +991,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: raif-lab
+        working-directory: bank-lab
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -1000,19 +1000,19 @@ jobs:
       - run: pytest -q
 ```
 
-На интервью эта история рассказывается по STAR за 2 минуты: тихий бизнес-сбой без алертов → SQL показал масштаб → bisect нашёл коммит → revert через PR → тест и бизнес-алерт как профилактика.
+In the interview, tell this story in STAR form in 2 minutes: a silent business failure with no alerts → SQL showed the scale → bisect found the commit → revert through a PR → a test and a business alert as prevention.
 
-## Part F — Jira Service Management и Confluence
+## Part F — Jira Service Management and Confluence
 
-К концу части в твоём Atlassian-сайте есть полный цикл одного инцидента: тикет со статус-апдейтами, эскалация в L3, change request на фикс, runbook, KB-статья и постмортем в Confluence. Тексты пиши по-английски: это заодно тренировка письменного английского для собеседования.
+By the end of this part your Atlassian site holds the full cycle of one incident: a ticket with status updates, an L3 escalation, a change request for the fix, a runbook, a KB article and a postmortem in Confluence. Write the texts in English: it doubles as written English practice for the interview.
 
-### F1. Сайт и проект
+### F1. Site and project
 
-Заведи бесплатный Atlassian Cloud с Jira Service Management и Confluence (Free-план на atlassian.com). Создай сервис-проект из шаблона **IT service management** с ключом `PAY`. Шаблон сразу даёт типы Incident, Service request, Change, Problem, очереди и SLA «Time to first response» и «Time to resolution». Создай для эскалаций второй проект Jira (Scrum или Kanban) `PAYDEV` — это бэклог команды разработки.
+Create a free Atlassian Cloud site with Jira Service Management and Confluence (the Free plan on atlassian.com). Create a service project from the **IT service management** template with the key `PAY`. The template gives you the Incident, Service request, Change and Problem types, queues and the "Time to first response" and "Time to resolution" SLAs right away. For escalations, create a second Jira project (Scrum or Kanban), `PAYDEV` — the development team's backlog.
 
-### F2. Инцидент по учению G1
+### F2. An incident from drill G1
 
-Заведи Incident в `PAY`, пока идёт учение «core banking недоступен». Summary: `Payments stuck at "Post to core banking": core banking timeouts`. Priority ставь по матрице Impact × Urgency, а не на глаз. Описание по шаблону:
+Create an Incident in `PAY` while the "core banking unavailable" drill is running. Summary: `Payments stuck at "Post to core banking": core banking timeouts`. Set the priority from the Impact × Urgency matrix, not by eye. Description from the template:
 
 ```text
 Impact: 14 outgoing payments delayed since 10:42; no data loss, no duplicates.
@@ -1022,11 +1022,11 @@ Current status: core banking team engaged (ticket CORE-123). Retries will be res
 Next update: 11:30.
 ```
 
-Каждые 30 минут добавляй комментарий-апдейт для стейкхолдеров (Reply to customer) и отдельно технические заметки (Add internal note). Перед закрытием заполни Resolution и привяжи комментарием скриншот дашборда из Part C.
+Every 30 minutes add an update comment for stakeholders (Reply to customer) and, separately, technical notes (Add internal note). Before closing, fill in the Resolution and attach the dashboard screenshot from Part C in a comment.
 
-### F3. Эскалация в L3
+### F3. Escalation to L3
 
-Инцидент с лимитом (A5c) не чинится на L2 — заведи Bug в `PAYDEV` и свяжи его с инцидентом (Link issue → is caused by). Хороший баг разработчик берёт в работу без уточняющих вопросов:
+The limit incident (A5c) can't be fixed at L2 — create a Bug in `PAYDEV` and link it to the incident (Link issue → is caused by). A developer picks up a good bug without follow-up questions:
 
 ```text
 Title: Amount over hard limit creates an incident instead of a business rejection
@@ -1040,53 +1040,53 @@ Workaround: L2 cancels the instance and informs the business owner
 Suggested fix: throw BPMN error LIMIT_EXCEEDED + boundary event "Reject transfer"
 ```
 
-Именно этого ожидают от «взаимодействия с аналитиками, архитекторами, разработчиками и QA»: ты приходишь с доказательствами и предложением, а не с «у нас что-то сломалось».
+This is exactly what "working with analysts, architects, developers and QA" means: you come with evidence and a proposal, not with "something is broken".
 
-### F4. Change request на хотфикс из Part E
+### F4. A change request for the hotfix from Part E
 
-Change в `PAY`, тип **Emergency**: инцидент активен, ждать планового CAB нельзя. Поля: Change risk, Implementation plan (собрать образ из hotfix-ветки, выкатить воркер), Backout plan (вернуть предыдущий образ), Test plan (pytest + B8 = 0 за 30 минут), ссылка на PR и инцидент. В банке любой деплой в прод идёт через change с утверждением. Emergency-change утверждают постфактум или сокращённым составом (ECAB).
+A Change in `PAY`, type **Emergency**: the incident is active and can't wait for a planned CAB. Fields: Change risk, Implementation plan (build the image from the hotfix branch, roll out the worker), Backout plan (restore the previous image), Test plan (pytest + B8 = 0 for 30 minutes), links to the PR and the incident. At a bank every production deployment goes through an approved change. Emergency changes are approved after the fact or by a reduced board (ECAB).
 
-### F5. JQL для смены
+### F5. JQL for a shift
 
-| Зачем | JQL |
+| Why | JQL |
 | --- | --- |
-| Открытые инциденты по приоритету | `project = PAY AND issuetype = Incident AND statusCategory != Done ORDER BY priority DESC, created ASC` |
-| Мои нерешённые | `assignee = currentUser() AND resolution = Unresolved` |
-| SLA уже нарушен | `project = PAY AND "Time to resolution" = breached()` |
-| Повторяющаяся проблема за месяц | `project = PAY AND text ~ "core banking" AND created >= startOfMonth()` |
-| Изменения на этой неделе | `project = PAY AND issuetype = Change AND created >= startOfWeek()` |
+| Open incidents by priority | `project = PAY AND issuetype = Incident AND statusCategory != Done ORDER BY priority DESC, created ASC` |
+| My unresolved | `assignee = currentUser() AND resolution = Unresolved` |
+| SLA already breached | `project = PAY AND "Time to resolution" = breached()` |
+| A recurring problem this month | `project = PAY AND text ~ "core banking" AND created >= startOfMonth()` |
+| Changes this week | `project = PAY AND issuetype = Change AND created >= startOfWeek()` |
 
-Сохрани первые два как фильтры и выведи их на Jira-дашборд. Повторяющиеся инциденты с одной причиной — повод завести Problem и искать корень, а не тушить каждый раз.
+Save the first two as filters and put them on a Jira dashboard. Recurring incidents with the same cause are a reason to open a Problem and look for the root rather than firefight each time.
 
-### F6. Confluence: runbook, KB, постмортем
+### F6. Confluence: runbook, KB, postmortem
 
-Создай пространство **Payments Support** и три страницы:
+Create a **Payments Support** space and three pages:
 
-1. **Runbook: Camunda incidents on payment-transfer.** Разделы: симптомы и алерты; ссылки на дашборды Grafana и Kibana; таблица решений «тип инцидента → причина → действие» из A5; команды REST и SQL; когда и кому эскалировать.
-2. **KB: «Payment is waiting in Manual review».** Короткая статья для первой линии: как проверить (B4), нормальное время ожидания, что ответить клиенту. Подключи пространство к JSM как базу знаний (Project settings → Knowledge base), чтобы агентам предлагались статьи. Это прямой мост к твоей работе с KB для AI в ServiceNow.
-3. **Postmortem: AML bypass for offshore counterparties (Part E).** Blameless-шаблон: Summary, Impact (число платежей и период), Timeline, Root cause (5 Whys), What went well / What went wrong, Action items с владельцем и датой. Привяжи к нему инцидент, change и PR.
+1. **Runbook: Camunda incidents on payment-transfer.** Sections: symptoms and alerts; links to the Grafana and Kibana dashboards; the decision table "incident type → cause → action" from A5; REST and SQL commands; when and to whom to escalate.
+2. **KB: "Payment is waiting in Manual review".** A short article for the first line: how to check (B4), the normal waiting time, what to tell the customer. Connect the space to JSM as a knowledge base (Project settings → Knowledge base) so agents get suggested articles. This is a direct bridge to your work on KB articles for AI in ServiceNow.
+3. **Postmortem: AML bypass for offshore counterparties (Part E).** A blameless template: Summary, Impact (number of payments and period), Timeline, Root cause (5 Whys), What went well / What went wrong, Action items with an owner and a date. Link the incident, the change and the PR to it.
 
-**Словарь ITIL, который надо уметь объяснить одной фразой:** incident — восстановить сервис как можно быстрее; problem — найти и устранить причину повторяющихся инцидентов; known error — причина известна, есть workaround; change — любое изменение прода (standard, normal, emergency); service request — штатная просьба, не сбой; major incident — особая процедура с координатором и коммуникациями; SLA — обещание клиенту, OLA — договорённость между командами внутри, SLO — внутренняя цель по метрике.
+**ITIL vocabulary you should be able to explain in one sentence:** incident — restore the service as fast as possible; problem — find and remove the cause of recurring incidents; known error — the cause is known and there is a workaround; change — any change to production (standard, normal, emergency); service request — a routine request, not a failure; major incident — a special procedure with a coordinator and communications; SLA — a promise to the customer, OLA — an agreement between teams inside, SLO — an internal target for a metric.
 
-В этой сессии у тебя подключён коннектор Atlassian. Когда пройдёшь F2–F6 руками, можно попросить меня заводить тикеты из учений G по этим шаблонам. Но на интервью важно уметь это самому.
+The Atlassian connector is connected in this session. Once you have done F2–F6 by hand, you can ask me to create tickets from the G drills using these templates. But in the interview it matters that you can do it yourself.
 
-## Part G — Учения: сломай → найди → почини → задокументируй
+## Part G — Drills: break → find → fix → document
 
-Девять сценариев покрывают типичные сбои L2 в платёжной BPM-системе. Проходи их при включённом фоне (`docker compose --profile traffic up -d traffic`) и с таймером. Порядок в каждом одинаковый: обнаружить → оценить влияние и severity → снять влияние → устранить причину → задокументировать. В тикете JSM отмечай время каждого шага.
+Nine scenarios cover the typical L2 failures in a payment BPM system. Run them with the background load on (`docker compose --profile traffic up -d traffic`) and a timer. The order is the same in each: detect → assess impact and severity → mitigate the impact → remove the cause → document. Record the time of each step in the JSM ticket.
 
-| # | Как сломать | Симптом | Где смотреть | Как починить | Что оформить |
+| # | How to break it | Symptom | Where to look | How to fix | What to file |
 | --- | --- | --- | --- | --- | --- |
-| G1 | `New-Item -ItemType File flags\core_down` | Инциденты на *Post to core banking*; WorkerErrorRatioHigh, CamundaIncidentsOpen | Cockpit, Kibana `topic:"post-transaction"`, B1 | Убрать флаг, массово вернуть retries (A5a) | Incident (F2), постмортем |
-| G2 | `docker compose stop worker` | WorkerDown; инцидентов нет, очередь растёт | Prometheus /alerts, B2 | Запустить воркер, убедиться, что очередь разобрана | Incident, постмортем; action item «метрики движка не из воркера» |
-| G3 | `New-Item -ItemType File flags\aml_slow` | AmlLatencyP95High, пропускная способность падает, ошибок 0 | Grafana p95, B6 | Убрать флаг (в жизни — владелец AML-сервиса) | Incident низкого приоритета |
-| G4 | `docker compose run --rm --no-deps worker python load.py 3 --no-fee` | failedJob на *Calculate fee* | Cockpit (stack trace), B3, Kibana `service:"camunda"` | Добавить `feeRate` + retries (A5b) | Bug: нет валидации входных данных на старте |
-| G5 | `docker compose run --rm --no-deps worker python load.py 1 --amount 2000000` | failedExternalTask на *Check limits* | Cockpit, Kibana | Отменить экземпляр по процедуре | Bug в L3 (F3) |
-| G6 | Убрать `camunda:historyTimeToLive="P30D"` из BPMN, сделать деплой (A2) | HTTP 400 на деплое, сообщение про History Time To Live | Ответ curl, `logs/camunda/camunda.log` | Вернуть атрибут, повторить деплой | Failed change; action item «проверка BPMN в CI» |
-| G7 | `docker compose stop postgres` | Ошибки HikariPool в Camunda, `engine unreachable` у воркера, `pg_up` пропал или 0 | Kibana, Prometheus | `docker compose start postgres`, проверить B1 и B7 — ни один платёж не потерян | Major incident; допиши алерт `PostgresDown` (`pg_up == 0`) |
-| G8 | `docker compose stop filebeat` | В Kibana нет новых записей, всё остальное зелёное | Discover (время последнего документа), `_cat/indices` | `docker compose start filebeat`; он дочитает файлы с места остановки | Action item: алерт на отсутствие логов |
-| G9 | Коммит из Part E | Нет алертов, Tasklist пуст, B8 возвращает строки | B8, git log / bisect | Revert через PR, список платежей комплаенсу | Incident, emergency change, постмортем |
+| G1 | `New-Item -ItemType File flags\core_down` | Incidents on *Post to core banking*; WorkerErrorRatioHigh, CamundaIncidentsOpen | Cockpit, Kibana `topic:"post-transaction"`, B1 | Remove the flag, give retries back in bulk (A5a) | Incident (F2), postmortem |
+| G2 | `docker compose stop worker` | WorkerDown; no incidents, the backlog grows | Prometheus /alerts, B2 | Start the worker, make sure the backlog drains | Incident, postmortem; action item "engine metrics not from the worker" |
+| G3 | `New-Item -ItemType File flags\aml_slow` | AmlLatencyP95High, throughput drops, zero errors | Grafana p95, B6 | Remove the flag (in real life — the AML service owner) | Low-priority incident |
+| G4 | `docker compose run --rm --no-deps worker python load.py 3 --no-fee` | failedJob on *Calculate fee* | Cockpit (stack trace), B3, Kibana `service:"camunda"` | Add `feeRate` + retries (A5b) | Bug: no input validation at the start |
+| G5 | `docker compose run --rm --no-deps worker python load.py 1 --amount 2000000` | failedExternalTask on *Check limits* | Cockpit, Kibana | Cancel the instance by procedure | Bug for L3 (F3) |
+| G6 | Remove `camunda:historyTimeToLive="P30D"` from the BPMN and deploy (A2) | HTTP 400 on deployment, a message about History Time To Live | The curl response, `logs/camunda/camunda.log` | Put the attribute back, redeploy | Failed change; action item "BPMN check in CI" |
+| G7 | `docker compose stop postgres` | HikariPool errors in Camunda, `engine unreachable` in the worker, `pg_up` missing or 0 | Kibana, Prometheus | `docker compose start postgres`, check B1 and B7 — no payment is lost | Major incident; add a `PostgresDown` alert (`pg_up == 0`) |
+| G8 | `docker compose stop filebeat` | No new records in Kibana, everything else is green | Discover (time of the latest document), `_cat/indices` | `docker compose start filebeat`; it reads the files on from where it stopped | Action item: an alert on missing logs |
+| G9 | The commit from Part E | No alerts, Tasklist is empty, B8 returns rows | B8, git log / bisect | Revert through a PR, the list of payments to compliance | Incident, emergency change, postmortem |
 
-**Дополнение к G7** — новое правило в `prometheus/alerts.yml` (после правки сделай reload, см. C4):
+**Addition to G7** — a new rule in `prometheus/alerts.yml` (reload after editing, see C4):
 
 ```yaml
       - alert: PostgresDown
@@ -1096,17 +1096,17 @@ Change в `PAY`, тип **Emergency**: инцидент активен, ждат
         annotations: {summary: "PostgreSQL for Camunda is down"}
 ```
 
-**Сортировка по тому, что ловит сбой.** После всех девяти разложи их на три группы: видны в Cockpit (G1, G4, G5); видны только в метриках и логах (G2, G3, G7, G8); видны только в бизнес-данных (G9). G6 стоит отдельно: это неудачный change, а не сбой в работающей системе. Такая раскладка — готовый ответ на вопрос «как вы выявляете проблемы до того, как их заметит клиент».
+**Sorting by what catches the failure.** After all nine, sort them into three groups: visible in Cockpit (G1, G4, G5); visible only in metrics and logs (G2, G3, G7, G8); visible only in business data (G9). G6 stands apart: it is a failed change, not a failure in a running system. This grouping is a ready answer to "how do you detect problems before the customer notices".
 
-**Целевое время на второй проход:** от алерта до понятной причины — 10 минут, до снятия влияния — 15 минут. Постмортемы пиши по G1, G2 и G9, остальным хватит тикета.
+**Target times on the second pass:** from the alert to a clear cause — 10 minutes, to mitigation — 15 minutes. Write postmortems for G1, G2 and G9; a ticket is enough for the rest.
 
-## Part H — On-call, банковский контекст, интервью
+## Part H — On-call, banking context, interview
 
-К концу части у тебя две отдежуренные смены со случайными сбоями. Ты можешь объяснить путь платежа в банке и отвечаешь вслух по-английски на 12 вопросов.
+By the end of this part you have done two on-call shifts with random failures. You can explain a payment's path through a bank and answer 12 questions out loud in English.
 
-### H1. Симуляция дежурства
+### H1. On-call simulation
 
-Сохрани `chaos.ps1` в `raif-lab` и добавь `.chaos-answer.log` в `.gitignore`:
+Save `chaos.ps1` in `bank-lab` and add `.chaos-answer.log` to `.gitignore`:
 
 ```powershell
 # Run in a separate window, then work on something else and react to alerts
@@ -1123,112 +1123,112 @@ $d = $drills | Get-Random
 "$(Get-Date -Format s) $($d.name)" | Add-Content .chaos-answer.log
 ```
 
-**Правила смены (2 часа).** Фон включён, открыты Grafana и http://localhost:9090/alerts, сам ты занимаешься другим делом. Запусти `powershell -File chaos.ps1` в отдельном окне и не смотри в `.chaos-answer.log`, пока сам не найдёшь причину. Протокол: acknowledge за 5 минут (тикет в JSM), первый апдейт за 15, дальше каждые 30 минут. В конце смены напиши handover-заметку: что случилось, что открыто, за чем следить. Потом сверь свой диагноз с логом и верни стенд в норму.
+**Shift rules (2 hours).** The background load is on, Grafana and http://localhost:9090/alerts are open, and you are busy with something else. Run `powershell -File chaos.ps1` in a separate window and don't look at `.chaos-answer.log` until you have found the cause yourself. Protocol: acknowledge within 5 minutes (a JSM ticket), the first update within 15, then every 30 minutes. At the end of the shift write a handover note: what happened, what is open, what to watch. Then compare your diagnosis with the log and bring the stand back to normal.
 
-**Матрица severity** (пример; в банке будет своя, спроси про неё на интервью):
+**Severity matrix** (an example; the bank will have its own, ask about it in the interview):
 
-| Severity | Пример | Реакция дежурного |
+| Severity | Example | On-call response |
 | --- | --- | --- |
-| Sev1 | Все платежи стоят (G7), утечка данных, обход комплаенса (G9) | Сразу major incident, звонок дежурному L3 и менеджеру |
-| Sev2 | Часть платежей задерживается (G1, G2), близко cut-off | Работа по runbook, эскалация, если нет прогресса за 30 минут |
-| Sev3 | Деградация без влияния на деньги (G3), единичные инциденты (G4, G5) | В рабочее время |
-| Sev4 | Вопрос, косметика, запрос на доступ | Service request |
+| Sev1 | All payments stopped (G7), a data leak, a compliance bypass (G9) | Major incident right away, call the L3 on-call and the manager |
+| Sev2 | Some payments delayed (G1, G2), close to cut-off | Work from the runbook, escalate if there is no progress within 30 minutes |
+| Sev3 | Degradation with no impact on money (G3), single incidents (G4, G5) | During working hours |
+| Sev4 | A question, cosmetics, an access request | Service request |
 
-Правила ночной смены: действуй по runbook; один не делай рискованных изменений, которых там нет; эскалируй рано, а не героически; все действия с временем пиши в тикет.
+Night shift rules: follow the runbook; on your own, don't make risky changes that aren't in it; escalate early rather than heroically; log every action with its time in the ticket.
 
-### H2. Путь платежа в банке
+### H2. A payment's path through a bank
 
-Исходящий платёж проходит те же шаги, что в лабе, только их больше. Инициация (мобильный банк, клиент-банк) → валидация реквизитов (IBAN, ЕДРПОУ) и лимитов → финмониторинг и санкционный скрининг → проводка в АБС (core banking) → отправка в платёжную систему (межбанк в гривне — СЭП НБУ, валюта — SWIFT) → подтверждение → сверка.
+An outgoing payment goes through the same steps as in the lab, only more of them. Initiation (mobile banking, client-bank) → validation of the details (IBAN, company registration code) and limits → financial monitoring and sanctions screening → posting in the core banking system → sending to the payment system (domestic interbank in hryvnia — the central bank's system, foreign currency — SWIFT) → confirmation → reconciliation.
 
-| Понятие | Почему это важно для L2 |
+| Concept | Why it matters for L2 |
 | --- | --- |
-| Операционный день и cut-off | Платёж после отсечки уйдёт завтра. Сбой за 30 минут до cut-off серьёзнее такого же сбоя утром |
-| Идемпотентность и двойная проводка | **Таймаут не значит отказ.** Core мог провести платёж и не успеть ответить. В реальном G1 перед массовым retry надо убедиться, что шаг идемпотентен (ключ — business key), или проверить в АБС, какие платежи уже проведены |
-| Сверка (reconciliation) | Сравнение BPM, АБС и платёжной системы в конце дня. Расхождения часто разбирает именно L2 |
-| Карты: авторизация, клиринг, реверсал, chargeback | Холд на счёте есть, а списания нет — типичный вопрос клиента на поддержку |
-| Финмониторинг (AML/KYC, санкции) | Операции от 400 000 грн подлежат пороговому мониторингу. Пропуск проверки (G9) — регуляторный риск, а не просто баг |
-| Банковская тайна, PCI DSS, принцип четырёх глаз | Доступ к проду по заявке и на время, аудит действий, правка данных с подтверждением второго человека |
-| Change freeze и BCP | В конце месяца и года релизы запрещены. У банка есть план непрерывности на случай блэкаута и тревоги (в вакансии упомянуты укрытия и генераторы), RPO и RTO заданы для каждой системы |
+| Operational day and cut-off | A payment after the cut-off goes out tomorrow. A failure 30 minutes before the cut-off is more serious than the same failure in the morning |
+| Idempotency and double posting | **A timeout is not a rejection.** Core banking may have posted the payment and failed to answer in time. In a real G1, before a mass retry make sure the step is idempotent (the key is the business key), or check in core banking which payments are already posted |
+| Reconciliation | Comparing BPM, core banking and the payment system at the end of the day. Discrepancies are often analysed exactly by L2 |
+| Cards: authorization, clearing, reversal, chargeback | A hold on the account but no debit — a typical customer question to support |
+| Financial monitoring (AML/KYC, sanctions) | Operations above a regulatory threshold are subject to mandatory monitoring. A skipped check (G9) is a regulatory risk, not just a bug |
+| Banking secrecy, PCI DSS, the four-eyes principle | Production access by request and for a limited time, an audit of actions, data edits confirmed by a second person |
+| Change freeze and BCP | Releases are forbidden at month-end and year-end. The bank has a continuity plan for blackouts and air-raid alerts (shelters and generators), with RPO and RTO set for each system |
 
-### H3. Мост из Sitecore
+### H3. A bridge from Sitecore
 
-На интервью связывай новое со старым. PublishQueue и EventQueue в Sitecore — то же, что очередь external tasks и таблица jobs: ты уже разбирал застрявшие очереди SQL-запросами. Кастомизации клиентов (пайплайны, процессоры) — то же, что BPMN-модели от продуктовых команд: надо отличить баг платформы от бага модели. Kibana и Application Insights ты уже знаешь. KB-статьи для AI в ServiceNow — сильный аргумент к пункту «поддерживать базу знаний».
+In the interview, link the new to the old. The PublishQueue and EventQueue in Sitecore are the same as the external task queue and the jobs table: you have already analysed stuck queues with SQL queries. Customer customizations (pipelines, processors) are the same as BPMN models from product teams: you have to tell a platform bug from a model bug. You already know Kibana and Application Insights. KB articles for AI in ServiceNow are a strong argument for the "maintain the knowledge base" requirement.
 
-### H4. 12 вопросов для ответа вслух
+### H4. 12 questions to answer out loud
 
-Отвечай по-английски, 1–2 минуты на вопрос, записывай себя. Можешь надиктовать ответы мне — я проверю содержание, произношение и оценю уровень.
+Answer in English, 1–2 minutes per question, and record yourself. You can dictate the answers to me — I will check the content and pronunciation and estimate your level.
 
-| # | Question | Что должно прозвучать |
+| # | Question | What should come across |
 | --- | --- | --- |
-| 1 | Tell me about your L2 support experience. | 17 лет enterprise-прода, RCA, SQL, Azure, KB для AI; один конкретный кейс |
+| 1 | Tell me about your L2 support experience. | 17 years of enterprise production, RCA, SQL, Azure, KB for AI; one specific case |
 | 2 | Walk me through a P1 incident at 3 a.m. | Acknowledge → impact → severity → runbook → mitigate → escalate → updates → postmortem |
-| 3 | A customer says their payment is stuck. How do you investigate? | Business key → Cockpit/REST → тип инцидента → логи → решение (A5, D5) |
-| 4 | failedJob vs failedExternalTask — what's the difference? | Кто выполняет шаг (движок или воркер), где искать причину, как вернуть retries |
-| 5 | When would you NOT retry a failed step? | Ошибка данных, бизнес-отказ, неизвестный исход неидемпотентной проводки |
-| 6 | How do you detect problems before customers notice? | RED, backlog, бизнес-метрики, три группы из Part G |
-| 7 | Tell me about the hardest root cause you found. | Одна история из Sitecore по STAR, с цифрами |
-| 8 | How do you escalate to developers? | Шаблон из F3: воспроизведение, доказательства, влияние, workaround |
-| 9 | How do you use Grafana, Prometheus and ELK together? | Метрики говорят «что и сколько», логи — «почему и у кого»; переход по времени и ключу |
-| 10 | Which SQL would you run during an investigation? | B1, B2, B6, B8; только SELECT в проде |
-| 11 | Why does a bank need change management? | Риск, аудит, регулятор, backout plan; emergency change |
-| 12 | How do you keep a knowledge base useful? | Статья после каждого нового инцидента, владелец и дата пересмотра, опыт ServiceNow AI |
+| 3 | A customer says their payment is stuck. How do you investigate? | Business key → Cockpit/REST → incident type → logs → decision (A5, D5) |
+| 4 | failedJob vs failedExternalTask — what's the difference? | Who executes the step (the engine or the worker), where to look for the cause, how to give retries back |
+| 5 | When would you NOT retry a failed step? | A data error, a business rejection, an unknown outcome of a non-idempotent posting |
+| 6 | How do you detect problems before customers notice? | RED, backlog, business metrics, the three groups from Part G |
+| 7 | Tell me about the hardest root cause you found. | One Sitecore story in STAR form, with numbers |
+| 8 | How do you escalate to developers? | The template from F3: reproduction, evidence, impact, workaround |
+| 9 | How do you use Grafana, Prometheus and ELK together? | Metrics say "what and how much", logs say "why and for whom"; you move between them by time and key |
+| 10 | Which SQL would you run during an investigation? | B1, B2, B6, B8; SELECT only in production |
+| 11 | Why does a bank need change management? | Risk, audit, the regulator, a backout plan; emergency change |
+| 12 | How do you keep a knowledge base useful? | An article after each new incident, an owner and a review date, the ServiceNow AI experience |
 
-Вопросы от тебя в конце интервью: какая версия Camunda и есть ли план перехода на 8; как устроен график on-call и как оплачивается; где граница между L2 и L3; сколько инцидентов в неделю и какие самые частые.
+Your questions at the end of the interview: which Camunda version and is there a plan to move to 8; how the on-call schedule works and how it is paid; where the line between L2 and L3 is; how many incidents a week and which are the most common.
 
-## Camunda 8 — знакомство (опционально)
+## Camunda 8 — an introduction (optional)
 
-За 2 часа ты поднимаешь Camunda 8 локально, воспроизводишь инцидент в Operate и можешь сравнить две версии на интервью. Код воркера из лабы под 8 не подойдёт: там другой API и другие расширения BPMN.
+In 2 hours you run Camunda 8 locally, reproduce an incident in Operate and can compare the two versions in an interview. The lab's worker code won't work on 8: it has a different API and different BPMN extensions.
 
-1. Останови Camunda 7, чтобы освободить порт 8080: `docker compose stop camunda worker traffic`.
-2. Скачай Camunda 8 Run для Windows по ссылке из документации (раздел «Документация»). Нужен OpenJDK 21+; второй вариант — запуск через Docker.
-3. `.\c8run.exe start` (или `.\c8run.exe start --docker`). Operate откроется сам, логин demo / demo. В Docker-режиме порты могут отличаться, проверь через `docker ps`.
-4. В Camunda Desktop Modeler создай диаграмму типа *Camunda 8*: Start → exclusive gateway с двумя условиями `=amount > 100` и `=amount <= 100` → два End. Задеплой из Modeler в локальный c8run.
-5. Запусти экземпляр **без** переменной `amount`. В Operate появится инцидент на gateway: условие не вычисляется. Добавь переменную `amount` в экземпляр и нажми **Retry** — полная аналогия A5b.
-6. Открой метрики: http://localhost:9600/actuator/prometheus. В отличие от лабы на 7, Prometheus-метрики движка тут есть из коробки.
-7. Останови: `.\c8run.exe stop`, и верни лабу: `docker compose start camunda worker`.
+1. Stop Camunda 7 to free port 8080: `docker compose stop camunda worker traffic`.
+2. Download Camunda 8 Run for Windows from the link in the docs (the Documentation section). It needs OpenJDK 21+; the alternative is running it through Docker.
+3. `.\c8run.exe start` (or `.\c8run.exe start --docker`). Operate opens by itself, login demo / demo. In Docker mode the ports may differ; check with `docker ps`.
+4. In Camunda Desktop Modeler create a *Camunda 8* diagram: Start → an exclusive gateway with two conditions `=amount > 100` and `=amount <= 100` → two Ends. Deploy from the Modeler to the local c8run.
+5. Start an instance **without** the `amount` variable. Operate shows an incident on the gateway: the condition can't be evaluated. Add the `amount` variable to the instance and press **Retry** — a full analogy of A5b.
+6. Open the metrics: http://localhost:9600/actuator/prometheus. Unlike the lab on 7, the engine's Prometheus metrics are available out of the box.
+7. Stop it: `.\c8run.exe stop`, and bring the lab back: `docker compose start camunda worker`.
 
 |  | Camunda 7 | Camunda 8 |
 | --- | --- | --- |
-| Движок | Встроен в Java-приложение или Run, состояние в реляционной БД | Zeebe: отдельный кластер со своим хранилищем |
-| Операционный UI | Cockpit | Operate |
-| Воркеры | Java delegate или external task (REST) | Job workers (gRPC/REST), только внешние |
-| Язык выражений | JUEL `${...}` | FEEL `=...` |
-| SQL-диагностика | Таблицы `ACT_*` (Part B) | Нет SQL по runtime; данные для Operate — в Elasticsearch/OpenSearch |
-| Метрики | Через приложение или экспортер | Prometheus endpoint из коробки |
-| Статус | CE 7.24 — последний релиз (октябрь 2025); EE поддерживается до апреля 2030 | Актуальная платформа, куда Camunda ведёт клиентов |
+| Engine | Embedded in a Java application or Run, state in a relational database | Zeebe: a separate cluster with its own storage |
+| Operations UI | Cockpit | Operate |
+| Workers | Java delegate or external task (REST) | Job workers (gRPC/REST), external only |
+| Expression language | JUEL `${...}` | FEEL `=...` |
+| SQL diagnostics | The `ACT_*` tables (Part B) | No SQL on runtime data; Operate's data lives in Elasticsearch/OpenSearch |
+| Metrics | Through the application or an exporter | A Prometheus endpoint out of the box |
+| Status | CE 7.24 is the last release (October 2025); EE is supported until April 2030 | The current platform Camunda moves customers to |
 
-## Самопроверка и уборка
+## Self-check and cleanup
 
-Отмечай пункт, когда делаешь его без подсказок.
+Tick an item when you can do it without hints.
 
-- [ ] Поднимаю стенд с нуля и проверяю все сервисы за 15 минут
-- [ ] По business key нахожу платёж в Cockpit, REST, SQL и Kibana
-- [ ] Объясняю разницу failedJob и failedExternalTask и действие для каждого
-- [ ] Массово возвращаю retries через REST и пишу аннотацию к инциденту
-- [ ] Пишу B1, B2, B6 и B8 из головы и перевожу их на Oracle
-- [ ] Собираю дашборд RED в Grafana и объясняю counter, gauge и histogram
-- [ ] Объясняю, почему G2, G3 и G9 не дают инцидентов и какие алерты их ловят
-- [ ] Раскручиваю Java stack trace до корневой причины и сравниваю с .NET
-- [ ] Нахожу коммит-виновник через `git log -S` и `git bisect run`
-- [ ] Пишу инцидент, эскалацию в L3 и change request по-английски по шаблонам F2–F4
-- [ ] Отдежурил две смены с `chaos.ps1` и нашёл причину быстрее 10 минут
-- [ ] Объясняю, почему таймаут проводки нельзя слепо перезапускать
-- [ ] Отвечаю вслух на 12 вопросов из H4
+- [ ] I bring the stand up from scratch and check all services in 15 minutes
+- [ ] By business key I find a payment in Cockpit, REST, SQL and Kibana
+- [ ] I explain the difference between failedJob and failedExternalTask and the action for each
+- [ ] I give retries back in bulk through REST and write an annotation on the incident
+- [ ] I write B1, B2, B6 and B8 from memory and translate them to Oracle
+- [ ] I build a RED dashboard in Grafana and explain counter, gauge and histogram
+- [ ] I explain why G2, G3 and G9 produce no incidents and which alerts catch them
+- [ ] I unwind a Java stack trace to the root cause and compare it with .NET
+- [ ] I find the culprit commit with `git log -S` and `git bisect run`
+- [ ] I write an incident, an L3 escalation and a change request in English using templates F2–F4
+- [ ] I did two on-call shifts with `chaos.ps1` and found the cause in under 10 minutes
+- [ ] I explain why a posting timeout must not be retried blindly
+- [ ] I answer the 12 questions from H4 out loud
 
-**Уборка.** Остановить стенд с сохранением данных: `docker compose --profile traffic stop`. Удалить всё вместе с базой и индексами: `docker compose --profile traffic down -v`, потом `Remove-Item -Recurse logs\*\*`. В облаке ничего не создаётся, кроме бесплатного Atlassian-сайта: его стоит оставить и показать на интервью вместе с репозиторием `ops-katas/raif-lab`.
+**Cleanup.** Stop the stand and keep the data: `docker compose --profile traffic stop`. Remove everything including the database and indexes: `docker compose --profile traffic down -v`, then `Remove-Item -Recurse logs\*\*`. Nothing is created in the cloud except the free Atlassian site: keep it and show it in the interview together with the `ops-katas/bank-lab` repository.
 
-## Официальная документация
+## Official documentation
 
-Статус Camunda 7 и запуск c8run проверены 6 декабря 2026; остальное — справочники для работы над частями.
+The Camunda 7 status and the c8run startup were checked on December 6, 2026; the rest are references for working through the parts.
 
-| Тема | Ссылка |
+| Topic | Link |
 | --- | --- |
-| Camunda 7 Docker и Run | [Run Camunda 7 using Docker (7.24)](https://docs.camunda.org/manual/7.24/installation/docker/) · [образ на Docker Hub](https://hub.docker.com/r/camunda/camunda-bpm-platform) · [переменные DB\_\* в репозитории образа](https://github.com/camunda-community-hub/docker-camunda-bpm-platform) |
-| Camunda 7: инциденты и external tasks | [Incidents](https://docs.camunda.org/manual/7.24/user-guide/process-engine/incidents/) · [External Tasks](https://docs.camunda.org/manual/7.24/user-guide/process-engine/external-tasks/) · [REST API 7.24](https://docs.camunda.org/rest/camunda-bpm-platform/7.24/) |
-| Конец жизни Camunda 7 | [Объявление о EOL Community Edition](https://forum.camunda.io/t/important-update-camunda-7-community-edition-end-of-life-announced/50921) · [Продление поддержки Enterprise до 2030](https://camunda.com/blog/2025/02/camunda-7-enterprise-end-of-life-extension/) |
-| Camunda 8 Run | [Developer quickstart — Camunda 8 Run](https://docs.camunda.io/docs/8.8/self-managed/quickstart/developer-quickstart/c8run/) · [Troubleshooting (порты 8080, 26500, 9600)](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run-troubleshooting/) |
+| Camunda 7 Docker and Run | [Run Camunda 7 using Docker (7.24)](https://docs.camunda.org/manual/7.24/installation/docker/) · [image on Docker Hub](https://hub.docker.com/r/camunda/camunda-bpm-platform) · [DB\_\* variables in the image repository](https://github.com/camunda-community-hub/docker-camunda-bpm-platform) |
+| Camunda 7: incidents and external tasks | [Incidents](https://docs.camunda.org/manual/7.24/user-guide/process-engine/incidents/) · [External Tasks](https://docs.camunda.org/manual/7.24/user-guide/process-engine/external-tasks/) · [REST API 7.24](https://docs.camunda.org/rest/camunda-bpm-platform/7.24/) |
+| Camunda 7 end of life | [Community Edition EOL announcement](https://forum.camunda.io/t/important-update-camunda-7-community-edition-end-of-life-announced/50921) · [Enterprise support extended to 2030](https://camunda.com/blog/2025/02/camunda-7-enterprise-end-of-life-extension/) |
+| Camunda 8 Run | [Developer quickstart — Camunda 8 Run](https://docs.camunda.io/docs/8.8/self-managed/quickstart/developer-quickstart/c8run/) · [Troubleshooting (ports 8080, 26500, 9600)](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run-troubleshooting/) |
 | Prometheus | [Querying basics](https://prometheus.io/docs/prometheus/latest/querying/basics/) · [Alerting rules](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) · [Histograms](https://prometheus.io/docs/practices/histograms/) |
 | Grafana | [Dashboards](https://grafana.com/docs/grafana/latest/dashboards/) · [Variables](https://grafana.com/docs/grafana/latest/dashboards/variables/) |
-| Elastic | [Filebeat filestream input](https://www.elastic.co/guide/en/beats/filebeat/8.17/filebeat-input-filestream.html) · [KQL](https://www.elastic.co/guide/en/kibana/8.17/kuery-query.html) · [Elasticsearch без security в Docker](https://discuss.elastic.co/t/is-docker-compose-supported-for-a-single-node-elasticsearch-setup/313071/5) |
+| Elastic | [Filebeat filestream input](https://www.elastic.co/guide/en/beats/filebeat/8.17/filebeat-input-filestream.html) · [KQL](https://www.elastic.co/guide/en/kibana/8.17/kuery-query.html) · [Elasticsearch without security in Docker](https://discuss.elastic.co/t/is-docker-compose-supported-for-a-single-node-elasticsearch-setup/313071/5) |
 | Git | [git bisect](https://git-scm.com/docs/git-bisect) · [git log -S](https://git-scm.com/docs/git-log) |
-| Jira и Confluence | [Jira Service Management Cloud](https://support.atlassian.com/jira-service-management-cloud/) · [JQL](https://support.atlassian.com/jira-software-cloud/docs/use-advanced-search-with-jira-query-language-jql/) |
+| Jira and Confluence | [Jira Service Management Cloud](https://support.atlassian.com/jira-service-management-cloud/) · [JQL](https://support.atlassian.com/jira-software-cloud/docs/use-advanced-search-with-jira-query-language-jql/) |

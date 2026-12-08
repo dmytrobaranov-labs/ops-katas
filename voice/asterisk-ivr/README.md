@@ -4,34 +4,34 @@ Dec 2, 2026 · Dmytro Baranov
 
 **Status:** `AI-generated · To verify`
 
-**Статус (06.12.2026): на паузі.** Телеком-компанія, схоже, шукає реальний досвід з IVR. Повертаємось до лаби, якщо призначать технічну співбесіду. Інші лаби (Block 1, 2, 4, 5) від цього блоку не залежать.
+**Status (Dec 6, 2026): on hold.** The telecom company seems to be looking for real IVR experience. Come back to this lab if a technical interview is scheduled. The other labs (Block 1, 2, 4, 5) don't depend on this block.
 
-Мета: за \~13–15 год підняти Asterisk у Docker, зібрати IVR з меню, чергою та voicemail, навчитися читати SIP/RTP-трейси й відтворити п'ять типових voice-інцидентів. Результат — вміння пройти call flow напам'ять і розповісти англійською, як ти діагностуєш дзвінок, де абонента не чути.
+Goal: in \~13–15 hours, run Asterisk in Docker, build an IVR with a menu, a queue and voicemail, learn to read SIP/RTP traces and reproduce five typical voice incidents. The result: you can walk through a call flow from memory and explain in English how you diagnose a call where the caller can't be heard.
 
-## Середовище (\~1 год)
+## Environment (\~1 h)
 
-Запускай Asterisk на Linux із Docker у режимі `network_mode: host`. Тоді SIP і RTP ходять напряму, без NAT Docker, і ти бачиш чисті трейси. NAT ми потім зламаємо навмисно, у кроці 5.
+Run Asterisk on Linux in Docker with `network_mode: host`. Then SIP and RTP flow directly, without Docker NAT, and you see clean traces. We will break NAT on purpose later, in step 5.
 
-| Що | Рекомендація | Навіщо |
+| What | Recommendation | Why |
 | --- | --- | --- |
-| Хост для Asterisk | Ubuntu VM (VirtualBox/Hyper-V, мережевий адаптер **Bridged**) або Linux-ноутбук | VM отримує IP у твоїй домашній мережі, телефони бачать її напряму |
-| Софтфон 1 (ext 1001) | Linphone desktop на Windows | Зручно дивитися налаштування кодеків і DTMF |
-| Софтфон 2 (ext 1002) | Zoiper або Linphone на смартфоні в тому ж Wi-Fi | Другий абонент для дзвінків і черги |
-| Аналіз | `sngrep` у контейнері, Wireshark на Windows | sngrep — швидкий погляд на SIP, Wireshark — SDP, RTP, якість звуку |
+| Asterisk host | Ubuntu VM (VirtualBox/Hyper-V, **Bridged** network adapter) or a Linux laptop | The VM gets an IP in your home network, so the phones reach it directly |
+| Softphone 1 (ext 1001) | Linphone desktop on Windows | Easy to inspect codec and DTMF settings |
+| Softphone 2 (ext 1002) | Zoiper or Linphone on a smartphone on the same Wi-Fi | A second party for calls and the queue |
+| Analysis | `sngrep` in the container, Wireshark on Windows | sngrep for a quick look at SIP, Wireshark for SDP, RTP and audio quality |
 
-Якщо смартфона під рукою немає, другого абонента замінить сам Asterisk: команда `channel originate` дзвонить на твій софтфон і з'єднує його з IVR (крок 3).
+If you don't have a smartphone at hand, Asterisk itself can be the second party: `channel originate` calls your softphone and connects it to the IVR (step 3).
 
-**Безпека.** SIP-сканери в інтернеті знаходять відкритий порт 5060 за години й намагаються дзвонити за твій рахунок. Тому:
+**Security.** SIP scanners on the internet find an open port 5060 within hours and try to make calls at your expense. So:
 
-- Не відкривай 5060 і RTP-порти в інтернет: жодного port forwarding, жодного публічного IP.
-- Паролі в конфігах нижче лабораторні, але не однакові з номерами.
-- На VM з `ufw` дозволь доступ лише з локальної мережі: `sudo ufw allow from 192.168.0.0/16 to any port 5060 proto udp` і `sudo ufw allow from 192.168.0.0/16 to any port 10000:10100 proto udp`.
+- Don't expose 5060 or the RTP ports to the internet: no port forwarding, no public IP.
+- The passwords in the configs below are lab passwords, but they are not the same as the extension numbers.
+- On the VM with `ufw`, allow access from the local network only: `sudo ufw allow from 192.168.0.0/16 to any port 5060 proto udp` and `sudo ufw allow from 192.168.0.0/16 to any port 10000:10100 proto udp`.
 
-Запиши IP своєї VM (`ip -4 addr`). Далі він позначений як `<VM_IP>`.
+Write down your VM's IP (`ip -4 addr`). Below it is shown as `<VM_IP>`.
 
-## Крок 1: Docker-образ і конфіги (\~2 год)
+## Step 1: Docker image and configs (\~2 h)
 
-Офіційного образу Asterisk немає, тож збираємо свій на Ubuntu 24.04 (Asterisk 20 LTS з пакета). Структура папки:
+There is no official Asterisk image, so we build our own on Ubuntu 24.04 (Asterisk 20 LTS from the package). Folder layout:
 
 ```
 voice-lab/
@@ -48,7 +48,7 @@ voice-lab/
     └── voicemail.conf
 ```
 
-**Dockerfile** — Asterisk, звуки, а також sngrep, tcpdump, sox і espeak-ng (TTS для власних промптів):
+**Dockerfile** — Asterisk, sounds, plus sngrep, tcpdump, sox and espeak-ng (TTS for your own prompts):
 
 ```dockerfile
 FROM ubuntu:24.04
@@ -80,7 +80,7 @@ services:
       - ./captures:/captures
 ```
 
-**modules.conf** — вимикаємо старий chan\_sip, щоб він не забрав порт 5060 у PJSIP:
+**modules.conf** — disable the old chan\_sip so it doesn't take port 5060 away from PJSIP:
 
 ```ini
 [modules]
@@ -88,7 +88,7 @@ autoload=yes
 noload => chan_sip.so
 ```
 
-**logger.conf** — у файл `full` пишемо й DTMF, знадобиться в кроці 5:
+**logger.conf** — the `full` file also logs DTMF; you will need it in step 5:
 
 ```ini
 [general]
@@ -97,7 +97,7 @@ console => notice,warning,error,verbose
 full => notice,warning,error,debug,verbose,dtmf
 ```
 
-**rtp.conf** — вузький діапазон RTP-портів, щоб легко фільтрувати й відкривати у файрволі:
+**rtp.conf** — a narrow RTP port range that is easy to filter and to open in the firewall:
 
 ```ini
 [general]
@@ -105,7 +105,7 @@ rtpstart=10000
 rtpend=10100
 ```
 
-**pjsip.conf** — транспорт і два абоненти через шаблони:
+**pjsip.conf** — the transport and two endpoints built from templates:
 
 ```ini
 [transport-udp]
@@ -150,7 +150,7 @@ password=Lab-1002-Kp4
 [1002](aor-tpl)
 ```
 
-**extensions.conf** — внутрішні номери, IVR і тестові номери для інцидентів:
+**extensions.conf** — internal extensions, the IVR and test numbers for incidents:
 
 ```ini
 [internal]
@@ -164,11 +164,11 @@ exten => 1002,1,Dial(PJSIP/1002,20)
 
 exten => 500,1,Goto(ivr,s,1)          ; IVR
 exten => 600,1,Answer()
- same => n,Echo()                     ; ехо-тест: чуєш себе = RTP в обидва боки
+ same => n,Echo()                     ; echo test: you hear yourself = RTP flows both ways
 exten => 8500,1,VoiceMailMain(${CALLERID(num)}@default)
  same => n,Hangup()
 
-; тестові номери: Q.850-причина -> SIP-відповідь
+; test numbers: Q.850 cause -> SIP response
 exten => 9403,1,Hangup(21)   ; call rejected        -> 403
 exten => 9404,1,Hangup(1)    ; unallocated number   -> 404
 exten => 9408,1,Hangup(102)  ; recovery on timer    -> 408
@@ -226,77 +226,77 @@ format=wav
 1002 => 1234,User 1002
 ```
 
-**Запуск і перевірка:**
+**Start and check:**
 
 ```bash
 docker compose up -d --build
-docker exec -it asterisk asterisk -rvvv     # консоль Asterisk (CLI)
+docker exec -it asterisk asterisk -rvvv     # Asterisk console (CLI)
 ```
 
-У CLI:
+In the CLI:
 
 ```
 core show version
 module show like pjsip
 pjsip show transports
-pjsip show endpoints        ; обидва Unavailable — це нормально, телефони ще не зареєстровані
+pjsip show endpoints        ; both Unavailable is normal, the phones aren't registered yet
 dialplan show ivr
 ```
 
-Якщо порт 5060 зайнятий, подивись, хто його тримає: `ss -ulpn | grep 5060`. Конфіги можна правити без перезапуску контейнера: `pjsip reload`, `dialplan reload`, `module reload app_queue.so`.
+If port 5060 is taken, see who holds it: `ss -ulpn | grep 5060`. You can edit configs without restarting the container: `pjsip reload`, `dialplan reload`, `module reload app_queue.so`.
 
-## Крок 2: реєстрація, перший дзвінок, перше захоплення (\~2 год)
+## Step 2: registration, first call, first capture (\~2 h)
 
-**2.1. Підготуй захоплення до реєстрації**, щоб побачити REGISTER з першого пакета. У другому терміналі:
+**2.1. Start the capture before registering** so you see REGISTER from the first packet. In a second terminal:
 
 ```bash
 docker exec -it asterisk sngrep -d any port 5060
 ```
 
-**2.2. Зареєструй софтфони.** В обох: SIP-акаунт, сервер/домен `<VM_IP>`, транспорт UDP, логін `1001` або `1002`, пароль із `pjsip.conf`. У Linphone desktop обери «SIP account» (третьосторонній SIP-сервер), а не акаунт Linphone.
+**2.2. Register the softphones.** In both: SIP account, server/domain `<VM_IP>`, UDP transport, username `1001` or `1002`, password from `pjsip.conf`. In Linphone desktop choose "SIP account" (third-party SIP server), not a Linphone account.
 
-У sngrep має з'явитися обмін, а в CLI контакт:
+sngrep should show the exchange, and the CLI the contact:
 
 ```
-REGISTER        ->  (без Authorization)
+REGISTER        ->  (no Authorization)
 401 Unauthorized <-  (WWW-Authenticate: Digest, nonce=...)
 REGISTER        ->  (Authorization: Digest username="1001", response=...)
 200 OK          <-  (Contact, Expires)
 ```
 
 ```
-pjsip show contacts        ; Avail + RTT від qualify (OPTIONS кожні 30 с)
+pjsip show contacts        ; Avail + RTT from qualify (OPTIONS every 30 s)
 pjsip show endpoint 1001
 ```
 
-401 тут нормальний: це digest-челендж, а не помилка. Пароль ніколи не йде відкритим текстом, лише hash `response`. Окремо помітиш OPTIONS кожні 30 секунд: це `qualify_frequency`, яким Asterisk перевіряє, чи телефон живий.
+The 401 here is normal: it is a digest challenge, not an error. The password never travels in clear text, only the `response` hash. You will also notice OPTIONS every 30 seconds: that is `qualify_frequency`, which Asterisk uses to check whether the phone is alive.
 
-**2.3. Перший дзвінок — ехо-тест.** З 1001 набери `600`. Чуєш себе із затримкою — значить, RTP ходить в обидва боки. Це перший тест, який варто робити при будь-якій скарзі на звук.
+**2.3. First call: the echo test.** From 1001 dial `600`. If you hear yourself with a delay, RTP flows both ways. This is the first test to run on any audio complaint.
 
-**2.4. Дзвінок 1001 → 1002** і повний pcap для Wireshark:
+**2.4. Call 1001 → 1002** and a full pcap for Wireshark:
 
 ```bash
 docker exec -it asterisk tcpdump -i any -w /captures/call-1001-1002.pcap \
   'udp port 5060 or udp portrange 10000-10100'
 ```
 
-Поговори 10–15 секунд, поклади трубку, зупини tcpdump (Ctrl+C). Файл з'явиться в `voice-lab/captures/`. Скопіюй його на Windows і відкрий у Wireshark (розбір — у кроці 4).
+Talk for 10–15 seconds, hang up and stop tcpdump (Ctrl+C). The file appears in `voice-lab/captures/`. Copy it to Windows and open it in Wireshark (the analysis is in step 4).
 
-**2.5. Що подивитися в CLI під час дзвінка:**
+**2.5. What to look at in the CLI during the call:**
 
 ```
-core show channels verbose   ; два канали: PJSIP/1001-... і PJSIP/1002-...
-pjsip set logger on          ; повні SIP-повідомлення прямо в консолі
-rtp set debug on             ; кожен RTP-пакет (вимкни: rtp set debug off)
+core show channels verbose   ; two channels: PJSIP/1001-... and PJSIP/1002-...
+pjsip set logger on          ; full SIP messages right in the console
+rtp set debug on             ; every RTP packet (turn off: rtp set debug off)
 ```
 
-Ключове спостереження: каналів **два**. Asterisk — це B2BUA (back-to-back user agent): він приймає дзвінок від 1001 як один SIP-діалог і робить новий дзвінок до 1002 як другий. Тому в sngrep ти бачиш два окремі Call-ID. У реальному телеком-оточенні так само поводяться SBC та IVR-платформи.
+The key observation: there are **two** channels. Asterisk is a B2BUA (back-to-back user agent): it accepts the call from 1001 as one SIP dialog and makes a new call to 1002 as a second one. That is why sngrep shows two separate Call-IDs. SBCs and IVR platforms in a real telecom environment behave the same way.
 
-> Без смартфона: `channel originate PJSIP/1001 extension 500@internal` — Asterisk подзвонить на Linphone, і коли ти відповіси, з'єднає тебе з IVR.
+> Without a smartphone: `channel originate PJSIP/1001 extension 500@internal` — Asterisk calls Linphone and, when you answer, connects you to the IVR.
 
-## Крок 3: IVR — меню, DTMF, промпти, черга, voicemail (\~3 год)
+## Step 3: IVR — menu, DTMF, prompts, queue, voicemail (\~3 h)
 
-**3.1. Згенеруй власний промпт через TTS.** Asterisk найкраще грає 8 kHz, mono, 16-bit WAV, тобто формат, сумісний з G.711 без перекодування. espeak-ng видає 22 kHz, тож перетворюємо через sox. Щоб промпти пережили перезбірку образу, додай у `docker-compose.yml` том `./sounds:/usr/share/asterisk/sounds/en/custom` і перезапусти контейнер.
+**3.1. Generate your own prompt with TTS.** Asterisk plays 8 kHz, mono, 16-bit WAV best, a format compatible with G.711 without transcoding. espeak-ng outputs 22 kHz, so we convert with sox. To keep the prompts across image rebuilds, add the volume `./sounds:/usr/share/asterisk/sounds/en/custom` to `docker-compose.yml` and restart the container.
 
 ```bash
 docker exec -it asterisk bash
@@ -304,37 +304,37 @@ espeak-ng -w /tmp/welcome_raw.wav \
   "Welcome to the voice lab. For support, press 1. To call the mobile, press 2. To leave a message, press 3. To repeat, press 9."
 sox /tmp/welcome_raw.wav -r 8000 -c 1 -b 16 -e signed-integer \
   /usr/share/asterisk/sounds/en/custom/welcome.wav
-soxi /usr/share/asterisk/sounds/en/custom/welcome.wav   # перевір: 8000 Hz, 1 channel, 16-bit
+soxi /usr/share/asterisk/sounds/en/custom/welcome.wav   # check: 8000 Hz, 1 channel, 16-bit
 ```
 
-У dialplan розширення файлу не пишеться: `Background(custom/welcome)`. Asterisk сам шукає файл у каталозі мови (`sounds/en/`) і вибирає формат, що потребує найменше перекодування.
+In the dialplan you don't write the file extension: `Background(custom/welcome)`. Asterisk looks for the file in the language directory (`sounds/en/`) and picks the format that needs the least transcoding.
 
-**3.2. Пройди меню.** Набери `500` і перевір кожну гілку:
+**3.2. Walk the menu.** Dial `500` and check every branch:
 
-| Натискання | Що має статися | Що дивитися в CLI |
+| Key press | What should happen | What to look for in the CLI |
 | --- | --- | --- |
-| нічого 7 с | «goodbye» і відбій (розширення `t`) | `Goto (ivr,t,1)` у verbose-виводі |
-| `7` | «invalid», меню знову (розширення `i`) | `Invalid extension '7'` |
-| `9` | меню з початку | `Goto (ivr,s,menu)` |
-| `2` | дзвонить 1002, без відповіді за 20 с — voicemail | `Dial(PJSIP/1002,20)` → `VoiceMail` |
-| `3` | запис повідомлення для 1001 | `VoiceMail(1001@default,u)` |
-| `1` | «thank you», черга, на 1002 дзвонить агент | `queue show support` |
+| nothing for 7 s | "goodbye" and hang-up (extension `t`) | `Goto (ivr,t,1)` in the verbose output |
+| `7` | "invalid", the menu again (extension `i`) | `Invalid extension '7'` |
+| `9` | the menu from the start | `Goto (ivr,s,menu)` |
+| `2` | rings 1002, no answer within 20 s goes to voicemail | `Dial(PJSIP/1002,20)` → `VoiceMail` |
+| `3` | record a message for 1001 | `VoiceMail(1001@default,u)` |
+| `1` | "thank you", the queue, the agent rings on 1002 | `queue show support` |
 
-**3.3. Черга.** Поки 1002 дзвонить, у CLI виконай `queue show support`. Ти побачиш абонента в черзі (callers), агента та його стан. Не відповідай на 1002: через 15 с (`timeout`) і паузу 5 с (`retry`) черга дзвонить знову, а через 60 с (п'ятий аргумент `Queue`) дзвінок іде у voicemail. Тепер відповідай з 1002 і подивись `core show channels`: абонент з'єднаний з агентом.
+**3.3. The queue.** While 1002 is ringing, run `queue show support` in the CLI. You will see the caller in the queue (callers), the agent and its state. Don't answer on 1002: after 15 s (`timeout`) and a 5 s pause (`retry`) the queue rings again, and after 60 s (the fifth `Queue` argument) the call goes to voicemail. Now answer on 1002 and look at `core show channels`: the caller is connected to the agent.
 
-На співбесіді про черги питають так: «абоненти довго чекають, хоча агенти вільні». Перевіряєш стан агентів (`queue show`: paused, Unavailable, not in use), стратегію розподілу, `timeout`/`retry` і чи реально зареєстрований телефон агента.
+In interviews, queue questions sound like this: "callers wait a long time although agents are free". You check the agents' state (`queue show`: paused, Unavailable, not in use), the distribution strategy, `timeout`/`retry` and whether the agent's phone is actually registered.
 
-**3.4. Voicemail.** Залиш повідомлення через гілку `3`, потім з 1001 набери `8500` (PIN `1234`) і прослухай його. Сам файл лежить у `/var/spool/asterisk/voicemail/default/1001/INBOX/`.
+**3.4. Voicemail.** Leave a message through branch `3`, then dial `8500` from 1001 (PIN `1234`) and listen to it. The file itself is in `/var/spool/asterisk/voicemail/default/1001/INBOX/`.
 
-**3.5. DTMF у логах.** DTMF-цифри пишуться у `/var/log/asterisk/full` (ми ввімкнули `dtmf` у logger.conf):
+**3.5. DTMF in the logs.** DTMF digits are written to `/var/log/asterisk/full` (we enabled `dtmf` in logger.conf):
 
 ```bash
 docker exec -it asterisk grep -i dtmf /var/log/asterisk/full | tail
 ```
 
-Зверни увагу на рядки на кшталт `DTMF begin '1' received` / `DTMF end '1' received`. Це перший доказ, до якого переходиш, коли «IVR не реагує на кнопки»: цифра дійшла до Asterisk чи ні.
+Look for lines like `DTMF begin '1' received` / `DTMF end '1' received`. This is the first evidence you go to when "the IVR doesn't react to buttons": did the digit reach Asterisk or not.
 
-**3.6. Міні-скрипт на bash** (заодно практика з курсу): порахувати дзвінки за кодами відповіді з pcap.
+**3.6. A small bash script** (also practice from the course): count calls by response code in a pcap.
 
 ```bash
 #!/usr/bin/env bash
@@ -346,11 +346,11 @@ tshark -r "$f" -Y 'sip.Status-Code' -T fields -e sip.Status-Code \
   | sort | uniq -c | sort -rn
 ```
 
-`tshark` можна поставити у VM (`sudo apt install tshark`) або запускати на Windows разом із Wireshark.
+You can install `tshark` in the VM (`sudo apt install tshark`) or run it on Windows together with Wireshark.
 
-## Крок 4: call flow напам'ять — SIP, SDP, RTP (\~2 год)
+## Step 4: the call flow from memory — SIP, SDP, RTP (\~2 h)
 
-Відкрий `call-1001-1002.pcap` у Wireshark: **Telephony → VoIP Calls →** виділи обидва дзвінки **→ Flow Sequence**. Маєш побачити таку картину (два діалоги, бо Asterisk — B2BUA):
+Open `call-1001-1002.pcap` in Wireshark: **Telephony → VoIP Calls →** select both calls **→ Flow Sequence**. You should see this picture (two dialogs, because Asterisk is a B2BUA):
 
 ```
  1001 (Linphone)            Asterisk (B2BUA)            1002 (Mobile)
@@ -373,161 +373,161 @@ tshark -r "$f" -Y 'sip.Status-Code' -T fields -e sip.Status-Code \
       |                           |<-- 200 OK ----------------|
 ```
 
-Що кожен крок означає:
+What each step means:
 
-- **INVITE** — пропозиція дзвінка; в тілі лежить SDP offer (які кодеки вмію, на яку IP-адресу і порт слати мені звук).
-- **401 + повторний INVITE** — digest-автентифікація самого дзвінка (не лише реєстрації). Не помилка.
-- **100 Trying** — «отримав, працюю», зупиняє ретрансмісії INVITE по UDP. Хоп-бай-хоп, не від кінцевого телефону.
-- **180 Ringing** — телефон абонента дзвонить. Варіант **183 Session Progress** з SDP = early media: мережа грає звук ще до відповіді (сигнал виклику, оголошення оператора).
-- **200 OK** — абонент відповів; в тілі SDP answer із вибраним кодеком. З цього моменту рахується тарифікація і CDR billsec.
-- **ACK** — підтвердження 200 OK, завершує three-way handshake. Якщо ACK не дійшов, сторона повторює 200 OK, а через \~32 с розриває дзвінок. Класичний симптом NAT: «дзвінки обриваються рівно через 30 секунд».
-- **RTP** — сам звук, окремі UDP-потоки в кожний бік, на адреси з SDP. SIP лише домовляється; якщо SIP ок, а звуку нема, дивись SDP і RTP.
-- **BYE / 200 OK** — завершення. Хто надіслав BYE, той і поклав трубку: це перше питання в скарзі «дзвінок обірвався».
+- **INVITE** — the call offer; its body carries the SDP offer (which codecs I support and which IP address and port to send my audio to).
+- **401 + a second INVITE** — digest authentication of the call itself (not only the registration). Not an error.
+- **100 Trying** — "received, working on it"; stops INVITE retransmissions over UDP. Hop-by-hop, not from the far-end phone.
+- **180 Ringing** — the called phone is ringing. The **183 Session Progress** variant with SDP is early media: the network plays audio before the answer (ringback, an operator announcement).
+- **200 OK** — the callee answered; the body carries the SDP answer with the chosen codec. Charging and CDR billsec start from here.
+- **ACK** — confirms the 200 OK and completes the three-way handshake. If the ACK doesn't arrive, the far side repeats the 200 OK and tears the call down after \~32 s. The classic NAT symptom: "calls drop after exactly 30 seconds".
+- **RTP** — the audio itself, separate UDP streams in each direction, to the addresses from the SDP. SIP only negotiates; if SIP is fine but there is no audio, look at SDP and RTP.
+- **BYE / 200 OK** — the end. Whoever sent the BYE hung up: that is the first question on a "the call dropped" complaint.
 
-**SDP — що читати.** У Wireshark розгорни тіло INVITE → Session Description Protocol. Приклад (твої адреси та порти будуть інші):
+**SDP — what to read.** In Wireshark expand the INVITE body → Session Description Protocol. Example (your addresses and ports will differ):
 
 ```
-c=IN IP4 192.168.1.50                    <- куди слати мені RTP
-m=audio 7078 RTP/AVP 96 0 8 101           <- порт і список payload types за пріоритетом
+c=IN IP4 192.168.1.50                    <- where to send RTP to me
+m=audio 7078 RTP/AVP 96 0 8 101           <- port and payload types in order of preference
 a=rtpmap:96 opus/48000/2
 a=rtpmap:0 PCMU/8000                     <- G.711 μ-law (ulaw)
-a=rtpmap:8 PCMA/8000                     <- G.711 A-law (alaw, стандарт у Європі)
-a=rtpmap:101 telephone-event/8000        <- DTMF за RFC 4733
+a=rtpmap:8 PCMA/8000                     <- G.711 A-law (alaw, the standard in Europe)
+a=rtpmap:101 telephone-event/8000        <- DTMF per RFC 4733
 a=fmtp:101 0-16
-a=sendrecv                               <- напрямок: sendrecv / sendonly / recvonly / inactive (hold)
+a=sendrecv                               <- direction: sendrecv / sendonly / recvonly / inactive (hold)
 ```
 
-Порівняй offer із телефона та answer від Asterisk. В answer лишиться спільний кодек (`0` або `8`, бо у pjsip.conf ми дозволили лише ulaw/alaw) і `101`. Opus у відповіді зникне.
+Compare the offer from the phone with the answer from Asterisk. The answer keeps only a common codec (`0` or `8`, because pjsip.conf allows only ulaw/alaw) and `101`. Opus disappears from the answer.
 
-**RTP у Wireshark:**
+**RTP in Wireshark:**
 
-1. **Telephony → RTP → RTP Streams**: має бути 4 потоки (по два на кожну ногу). Потоків три — це вже one-way audio.
-2. Виділи потік → **Analyze**: Lost, Max Delta, Max Jitter. У локальній мережі втрат майже немає; у реальних скаргах на «роботизований звук» саме тут видно втрати та jitter.
-3. **Telephony → VoIP Calls → Play Streams**: прослухай сам дзвінок із pcap. Для G.711 це працює без додаткових налаштувань.
+1. **Telephony → RTP → RTP Streams**: there should be 4 streams (two per leg). Three streams already means one-way audio.
+2. Select a stream → **Analyze**: Lost, Max Delta, Max Jitter. On a local network there is almost no loss; in real "robotic audio" complaints this is where you see loss and jitter.
+3. **Telephony → VoIP Calls → Play Streams**: listen to the call itself from the pcap. For G.711 this works with no extra setup.
 
-**Вправа на запам'ятовування:** закрий панель і на папері намалюй ladder-діаграму вище з усіма кодами. Потім розкажи її вголос англійською за скриптом із шпаргалки в кінці. Повтори, поки не вийде без підглядання.
+**Memorization exercise:** close the panel and draw the ladder diagram above on paper with all the codes. Then tell it out loud in English using the script from the cheat sheet at the end. Repeat until you can do it without looking.
 
-## Крок 5: типові voice-інциденти (\~3–4 год)
+## Step 5: typical voice incidents (\~3–4 h)
 
-Кожен інцидент проходиш за схемою **зламай → зніми pcap → знайди причину в трейсі → виправ → поверни конфіг**. Для кожного запиши собі 3–4 рядки: симптом, що видно в трейсі, причина, фікс. Це готові історії для співбесіди. Деталі поведінки залежать від версії Asterisk і софтфона, тож якщо побачиш не те, що написано тут, запиши, що побачив насправді: розбіжність — теж хороший матеріал.
+Work through each incident as **break → capture a pcap → find the cause in the trace → fix → restore the config**. For each one, write yourself 3–4 lines: symptom, what the trace shows, cause, fix. These are ready-made interview stories. Exact behaviour depends on the Asterisk and softphone versions, so if you see something other than what is written here, write down what you actually saw: a discrepancy is good material too.
 
-### 5.1. One-way audio / тиша
+### 5.1. One-way audio / silence
 
-**Варіант A — неправильна IP-адреса в SDP.** У `pjsip.conf` до endpoint `1001` додай рядок `media_address=203.0.113.10` (адреса з тестового діапазону, її не існує), потім `pjsip reload`. Подзвони 1001 → 1002 і поговори.
+**Variant A — a wrong IP address in SDP.** In `pjsip.conf` add the line `media_address=203.0.113.10` to endpoint `1001` (an address from the test range that doesn't exist), then `pjsip reload`. Call 1001 → 1002 and talk.
 
-- Симптом: 1001 чує 1002, а 1002 не чує 1001.
-- У трейсі: в SDP, який Asterisk надсилає на 1001, стоїть `c=IN IP4 203.0.113.10`. Linphone шле свій звук на неіснуючу адресу. У Wireshark → RTP Streams лише 3 потоки замість 4.
-- У реальності так виглядає NAT: телефон або сервер пише в SDP свою приватну адресу (192.168.x.x), і інша сторона шле RTP у нікуди.
+- Symptom: 1001 hears 1002, but 1002 doesn't hear 1001.
+- In the trace: the SDP that Asterisk sends to 1001 has `c=IN IP4 203.0.113.10`. Linphone sends its audio to a non-existent address. Wireshark → RTP Streams shows only 3 streams instead of 4.
+- In real life this is what NAT looks like: the phone or the server puts its private address (192.168.x.x) into SDP, and the other side sends RTP into nowhere.
 
-**Варіант B — закриті RTP-порти.** Прибери `media_address`, зроби `pjsip reload` і на VM заблокуй RTP від телефону 1002:
+**Variant B — closed RTP ports.** Remove `media_address`, run `pjsip reload` and on the VM block RTP from phone 1002:
 
 ```bash
 sudo iptables -I INPUT -p udp -s <PHONE2_IP> --dport 10000:10100 -j DROP
-# повернути: sudo iptables -D INPUT -p udp -s <PHONE2_IP> --dport 10000:10100 -j DROP
+# to restore: sudo iptables -D INPUT -p udp -s <PHONE2_IP> --dport 10000:10100 -j DROP
 ```
 
-SIP проходить, дзвінок з'єднується, але звук від 1002 не доходить. З `rtp set debug on` у CLI видно лише пакети `Sent RTP`, а `Got RTP` від 1002 немає.
+SIP goes through and the call connects, but audio from 1002 doesn't arrive. With `rtp set debug on` the CLI shows only `Sent RTP` packets and no `Got RTP` from 1002.
 
-**Як лікують у продакшені:** `rtp_symmetric=yes`, `force_rport=yes`, `rewrite_contact=yes` на endpoint; `external_media_address`, `external_signaling_address` і `local_net` на транспорті; вимкнений SIP ALG на роутері; відкритий RTP-діапазон на firewall; media anchoring на SBC. Перший швидкий тест — ехо-номер `600`.
+**How it is fixed in production:** `rtp_symmetric=yes`, `force_rport=yes`, `rewrite_contact=yes` on the endpoint; `external_media_address`, `external_signaling_address` and `local_net` on the transport; SIP ALG turned off on the router; the RTP range opened on the firewall; media anchoring on the SBC. The first quick test is the echo number `600`.
 
-### 5.2. 488 Not Acceptable Here — кодеки не збіглися
+### 5.2. 488 Not Acceptable Here — no common codec
 
-До endpoint `1001` додай `disallow=all` і `allow=g722`, потім `pjsip reload`. У Linphone (налаштування → Audio → кодеки) **вимкни G722**. Подзвони з 1001 будь-куди.
+Add `disallow=all` and `allow=g722` to endpoint `1001`, then `pjsip reload`. In Linphone (settings → Audio → codecs) **turn off G722**. Call anywhere from 1001.
 
-- У трейсі: INVITE → 401 → INVITE з авторизацією → `488 Not Acceptable Here`. Дзвінок навіть не доходить до dialplan.
-- У CLI: попередження про відсутність спільних кодеків — запиши точний текст.
-- Фікс: узгодити списки кодеків. Або дозволити транскодування: якщо обидва кодеки дозволені на різних ногах, Asterisk перекодує сам, ціною CPU.
-- Інші причини 488 у реальному житті: одна сторона вимагає SRTP, а інша шле RTP; непідтримуваний `ptime`; video-потік у SDP.
+- In the trace: INVITE → 401 → INVITE with authorization → `488 Not Acceptable Here`. The call doesn't even reach the dialplan.
+- In the CLI: a warning about no common codecs — write down the exact text.
+- Fix: align the codec lists. Or allow transcoding: if both codecs are allowed on different legs, Asterisk transcodes itself, at the cost of CPU.
+- Other real-life causes of 488: one side requires SRTP while the other sends RTP; an unsupported `ptime`; a video stream in the SDP.
 
-Швидка перевірка без зміни конфігів: номер `9488` (Q.850 cause 58 → 488).
+A quick check without changing configs: number `9488` (Q.850 cause 58 → 488).
 
-### 5.3. Коди відповідей — що означає і де шукати
+### 5.3. Response codes — what they mean and where to look
 
-Набери тестові номери `9403`, `9404`, `9408`, `9486`, `9488`, `9503` і подивись відповіді в sngrep. Вони навмисно зроблені через `Hangup(<Q.850 cause>)`: так ти бачиш, як ISDN/SS7-причини мапляться на SIP-коди. Це прямий місток до питань про SS7.
+Dial the test numbers `9403`, `9404`, `9408`, `9486`, `9488`, `9503` and look at the responses in sngrep. They are deliberately made with `Hangup(<Q.850 cause>)`, so you see how ISDN/SS7 causes map to SIP codes. This is a direct bridge to questions about SS7.
 
-| Код | Q.850 | Що означає | Де шукати причину в реальному житті |
+| Code | Q.850 | What it means | Where to look for the cause in real life |
 | --- | --- | --- | --- |
-| 403 Forbidden | 21 call rejected | Сервер зрозумів запит і відмовляє | IP не в whitelist оператора, заборонений напрямок (міжнародка, преміум), блок fail2ban, неправильна auth-політика транку |
-| 404 Not Found | 1 unallocated number | Номера/розширення не існує | Немає збігу в dialplan чи маршрутизації, неправильний формат номера (+380… vs 0…), не той `context` на endpoint |
-| 408 Request Timeout | 102 recovery on timer expiry | Немає фінальної відповіді вчасно | Кінцевий пристрій недосяжний, firewall/NAT ріже відповіді, «мертвий» контакт у реєстрації |
-| 486 Busy Here | 17 user busy | Абонент зайнятий | Ліміт дзвінків, DND, агент уже в розмові |
-| 488 Not Acceptable Here | 58 bearer capability not available | SDP неприйнятний | Кодеки, SRTP vs RTP, ptime |
-| 503 Service Unavailable | 34 no circuit available | Сервер чи транк недоступний або перевантажений | Транк упав, вичерпано канали або CAPS, `Congestion()`, апстрім не відповідає |
+| 403 Forbidden | 21 call rejected | The server understood the request and refuses it | IP not on the carrier's whitelist, a barred destination (international, premium), a fail2ban block, a wrong trunk auth policy |
+| 404 Not Found | 1 unallocated number | The number/extension doesn't exist | No match in the dialplan or routing, a wrong number format (+380… vs 0…), the wrong `context` on the endpoint |
+| 408 Request Timeout | 102 recovery on timer expiry | No final response in time | The end device is unreachable, a firewall/NAT drops responses, a "dead" contact in the registration |
+| 486 Busy Here | 17 user busy | The callee is busy | Call limit, DND, the agent is already on a call |
+| 488 Not Acceptable Here | 58 bearer capability not available | The SDP is not acceptable | Codecs, SRTP vs RTP, ptime |
+| 503 Service Unavailable | 34 no circuit available | The server or trunk is unavailable or overloaded | The trunk is down, channels or CAPS are exhausted, `Congestion()`, the upstream doesn't respond |
 
-Ще кілька кодів, які треба знати: **401/407** — нормальний digest-челендж; **480 Temporarily Unavailable** — абонент не зареєстрований; **487 Request Terminated** — абонент, що дзвонив, поклав трубку під час гудків (CANCEL); **603 Decline** — абонент натиснув «відхилити».
+A few more codes to know: **401/407** — the normal digest challenge; **480 Temporarily Unavailable** — the callee is not registered; **487 Request Terminated** — the caller hung up while it was ringing (CANCEL); **603 Decline** — the callee pressed "decline".
 
-Живі версії: набери `7777` (404 з dialplan); на мобільному відхили вхідний дзвінок і подивись, що прийде, 486 чи 603; поклади трубку на 1001 під час гудків і знайди CANCEL → 487. Для 408: зареєструй 1002, увімкни на телефоні режим польоту й одразу подзвони на 1002. У sngrep побачиш ретрансмісії INVITE без відповіді приблизно 32 секунди (SIP Timer B).
+Live versions: dial `7777` (404 from the dialplan); on the mobile, decline an incoming call and see what arrives, 486 or 603; hang up on 1001 while it is ringing and find CANCEL → 487. For 408: register 1002, put the phone into airplane mode and call 1002 right away. In sngrep you will see INVITE retransmissions with no response for about 32 seconds (SIP Timer B).
 
-### 5.4. DTMF не розпізнається в IVR
+### 5.4. DTMF not recognized in the IVR
 
-Три способи передати DTMF:
+Three ways to send DTMF:
 
-| Спосіб | Як іде | Типова проблема |
+| Method | How it travels | Typical problem |
 | --- | --- | --- |
-| RFC 4733 (колишній RFC 2833) | Окремі RTP-події, payload type `telephone-event` у SDP | Не узгоджений у SDP, різний payload type (101 vs 96) між SBC і платформою, SBC вирізає події |
-| SIP INFO | Окремі SIP-повідомлення INFO з тілом `application/dtmf-relay` | Одна сторона не підтримує або не чекає INFO |
-| Inband | Тони просто в аудіопотоці | Ламається на стиснених кодеках (G.729, Opus) і при втратах пакетів |
+| RFC 4733 (formerly RFC 2833) | Separate RTP events, payload type `telephone-event` in SDP | Not negotiated in SDP, a different payload type (101 vs 96) between the SBC and the platform, the SBC strips the events |
+| SIP INFO | Separate SIP INFO messages with an `application/dtmf-relay` body | One side doesn't support or doesn't expect INFO |
+| Inband | Tones inside the audio stream | Breaks on compressed codecs (G.729, Opus) and with packet loss |
 
-Експеримент:
+Experiment:
 
-1. На endpoint `1001` встанови `dtmf_mode=info`, потім `pjsip reload`. Софтфон лиши на RFC 2833. Подзвони на `500` і натисни `1`.
-2. Подивись, чи є `telephone-event` у SDP-відповіді Asterisk, чи з'являються INFO в sngrep і чи є рядки DTMF у `/var/log/asterisk/full`. Що саме зробить софтфон, залежить від клієнта — запиши.
-3. Переключи софтфон на SIP INFO. У sngrep тепер видно INFO з `Signal=1`, і меню реагує.
-4. Поверни `dtmf_mode=rfc4733`.
+1. Set `dtmf_mode=info` on endpoint `1001`, then `pjsip reload`. Leave the softphone on RFC 2833. Call `500` and press `1`.
+2. Check whether `telephone-event` is in Asterisk's SDP answer, whether INFO appears in sngrep and whether there are DTMF lines in `/var/log/asterisk/full`. What exactly the softphone does depends on the client — write it down.
+3. Switch the softphone to SIP INFO. sngrep now shows INFO with `Signal=1`, and the menu reacts.
+4. Set `dtmf_mode=rfc4733` back.
 
-Логіка діагностики на співбесіді: «Спочатку перевіряю, чи цифра взагалі дійшла до платформи (лог DTMF). Не дійшла — дивлюся SDP: чи узгоджено `telephone-event` і з яким payload type, чи немає INFO. Дійшла, але меню не реагує — дивлюся логіку IVR: таймаути, контекст, подвоєння цифр, коли DTMF іде одночасно inband і RFC 4733».
+Diagnostic logic for the interview: "First I check whether the digit reached the platform at all (the DTMF log). If it didn't, I look at the SDP: is `telephone-event` negotiated and with which payload type, is INFO missing. If it arrived but the menu doesn't react, I look at the IVR logic: timeouts, context, doubled digits when DTMF is sent both inband and as RFC 4733."
 
-### 5.5. Промпт не грає
+### 5.5. The prompt doesn't play
 
-- **Помилка в імені:** заміни `Background(custom/welcome)` на `Background(custom/welcom)`, `dialplan reload`, подзвони на `500`. У консолі буде попередження, що файл не знайдено в жодному форматі. IVR одразу переходить до `WaitExten`, і абонент чує тишу.
-- **Неправильний формат:** зроби файл 44.1 kHz stereo і підстав його в dialplan:
+- **A typo in the name:** change `Background(custom/welcome)` to `Background(custom/welcom)`, `dialplan reload`, call `500`. The console shows a warning that the file wasn't found in any format. The IVR goes straight to `WaitExten`, and the caller hears silence.
+- **A wrong format:** make a 44.1 kHz stereo file and put it into the dialplan:
 
 ```bash
 sox /tmp/welcome_raw.wav -r 44100 -c 2 /usr/share/asterisk/sounds/en/custom/bad.wav
 soxi /usr/share/asterisk/sounds/en/custom/bad.wav
 ```
 
-Asterisk або відмовиться грати файл із попередженням про частоту, або зіграє його спотворено. Зафіксуй, що саме.
+Asterisk either refuses to play the file with a sample-rate warning or plays it distorted. Record which one.
 
-- **MP3:** покладений `welcome.mp3` без модуля `format_mp3` Asterisk не побачить.
+- **MP3:** Asterisk won't see a `welcome.mp3` without the `format_mp3` module.
 
-Чекліст діагностики: шлях і каталог мови (`sounds/en/custom` vs `sounds/custom`, змінна `CHANNEL(language)`); формат (`soxi`: 8000 Hz, 1 channel, 16-bit); `core show file formats`; права на файл. І найважливіше: промпт «грає» за логом, а абонент нічого не чує — тоді проблема не у файлі, а в RTP (5.1). Перевір через ехо-номер `600`.
+Diagnostic checklist: the path and the language directory (`sounds/en/custom` vs `sounds/custom`, the `CHANNEL(language)` variable); the format (`soxi`: 8000 Hz, 1 channel, 16-bit); `core show file formats`; file permissions. And most important: if the log says the prompt "plays" but the caller hears nothing, the problem is not the file but RTP (5.1). Check with the echo number `600`.
 
-## Шпаргалка до співбесіди і чекліст (\~2 год)
+## Interview cheat sheet and checklist (\~2 h)
 
-**Скрипт «Walk me through a SIP call»** — розкажи вголос, \~1 хвилина:
+**Script "Walk me through a SIP call"** — say it out loud, \~1 minute:
 
 > The caller's phone sends an INVITE with an SDP offer: the codecs it supports and the IP and port where it wants to receive audio. The server usually challenges it with 401, and the phone resends the INVITE with credentials. The server answers 100 Trying, routes the call and sends its own INVITE to the destination — on a B2BUA like Asterisk or an SBC these are two separate dialogs. The callee rings and sends 180 Ringing, or 183 with early media. When the callee answers, it sends 200 OK with the SDP answer — the chosen codec — and the caller confirms with ACK. Then audio flows as RTP directly to the addresses negotiated in SDP, one stream in each direction. The call ends with BYE and 200 OK, and whoever sends the BYE is the side that hung up.
 
-**Скрипт «The caller hears nothing — how do you troubleshoot?»:**
+**Script "The caller hears nothing — how do you troubleshoot?":**
 
 > First I check whether signaling succeeded: did we get 200 OK and ACK? If the call drops after about 30 seconds, the ACK is probably lost, which is usually NAT. If signaling is fine, I look at media. I check the SDP for private IP addresses and the negotiated codec, then look at the RTP streams in Wireshark: four streams for a bridged call, or only three if one direction is missing. One-way audio usually means NAT, a wrong address in SDP, or a firewall blocking the RTP port range. I confirm with an echo test, fix the NAT settings or the firewall, and add the case to the runbook.
 
-**Короткі відповіді, які варто знати напам'ять:**
+**Short answers worth knowing by heart:**
 
-| Питання | Відповідь |
+| Question | Answer |
 | --- | --- |
-| SIP vs RTP? | SIP — сигналізація (встановити, змінити, завершити дзвінок), RTP — сам медіапотік. SDP усередині SIP описує медіа. |
-| Порти? | SIP: 5060 UDP/TCP, 5061 TLS. RTP: діапазон парних UDP-портів (у нас 10000–10100), RTCP — на наступному непарному. |
-| G.711? | 64 kbit/s без стиснення, PCMU (μ-law, США) і PCMA (A-law, Європа), 8 kHz. Стандарт для IVR і транків, найкращий для inband DTMF і розпізнавання мовлення. |
-| Що таке B2BUA / SBC? | B2BUA розриває дзвінок на дві незалежні ноги (Asterisk). SBC — B2BUA на межі мережі: безпека, NAT, нормалізація SIP, транскодування, контроль кількості дзвінків. |
-| Що таке SS7? | Сигналізація традиційної телефонної мережі (PSTN). ISUP керує дзвінками: IAM ≈ INVITE, ACM ≈ 180, ANM ≈ 200 OK, REL ≈ BYE. Причини розриву — Q.850 cause codes, які мапляться на SIP-коди (17 → 486, 1 → 404, 34 → 503). |
-| Як знайти дзвінок у логах? | За Call-ID, номерами From/To і часом; у CDR — за uniqueid або linkedid; потім SIP-трейс і RTP-аналіз. |
+| SIP vs RTP? | SIP is signalling (set up, change, end a call); RTP is the media stream itself. SDP inside SIP describes the media. |
+| Ports? | SIP: 5060 UDP/TCP, 5061 TLS. RTP: a range of even UDP ports (10000–10100 here), RTCP on the next odd port. |
+| G.711? | 64 kbit/s uncompressed, PCMU (μ-law, US) and PCMA (A-law, Europe), 8 kHz. The standard for IVR and trunks, the best for inband DTMF and speech recognition. |
+| What is a B2BUA / SBC? | A B2BUA splits a call into two independent legs (Asterisk). An SBC is a B2BUA at the network edge: security, NAT, SIP normalization, transcoding, call admission control. |
+| What is SS7? | Signalling of the traditional telephone network (PSTN). ISUP controls calls: IAM ≈ INVITE, ACM ≈ 180, ANM ≈ 200 OK, REL ≈ BYE. Release causes are Q.850 cause codes, which map to SIP codes (17 → 486, 1 → 404, 34 → 503). |
+| How do you find a call in the logs? | By Call-ID, From/To numbers and time; in the CDR by uniqueid or linkedid; then the SIP trace and RTP analysis. |
 
-**Чекліст готовності** — відмічай по ходу:
+**Readiness checklist** — tick as you go:
 
-- [ ] Asterisk у Docker піднімається з нуля за одну команду
-- [ ] Обидва софтфони зареєстровані, можу пояснити 401 на REGISTER та INVITE
-- [ ] IVR: меню, `i`/`t`, черга, voicemail працюють; бачу DTMF у лозі
-- [ ] Власний TTS-промпт у правильному форматі (soxi показує 8 kHz mono)
-- [ ] Малюю ladder-діаграму дзвінка з пам'яті, включно з B2BUA
-- [ ] Читаю SDP: `c=`, `m=`, `rtpmap`, `telephone-event`, sendrecv
-- [ ] У Wireshark: Flow Sequence, RTP Streams, Stream Analysis, Play Streams
-- [ ] Відтворив one-way audio двома способами і знаю NAT-фікси
-- [ ] Відтворив 488 і знаю ще дві причини, крім кодеків
-- [ ] Пояснюю 401/403/404/408/480/486/487/488/503 і мапінг на Q.850
-- [ ] Пройшов DTMF-експеримент, знаю три режими
-- [ ] Відтворив «промпт не грає» і знаю чекліст
-- [ ] Скрипт `sip-codes.sh` працює на моїх pcap
-- [ ] Розказав обидва англійські скрипти вголос без підглядання
-- [ ] Завантажив конфіги й короткий README у `ops-katas` на GitHub (без паролів)
+- [ ] Asterisk in Docker comes up from scratch with one command
+- [ ] Both softphones are registered; I can explain the 401 on REGISTER and INVITE
+- [ ] IVR: menu, `i`/`t`, queue and voicemail work; I see DTMF in the log
+- [ ] My own TTS prompt in the right format (soxi shows 8 kHz mono)
+- [ ] I draw the call ladder diagram from memory, including the B2BUA
+- [ ] I read SDP: `c=`, `m=`, `rtpmap`, `telephone-event`, sendrecv
+- [ ] In Wireshark: Flow Sequence, RTP Streams, Stream Analysis, Play Streams
+- [ ] Reproduced one-way audio two ways and know the NAT fixes
+- [ ] Reproduced 488 and know two more causes besides codecs
+- [ ] I explain 401/403/404/408/480/486/487/488/503 and the mapping to Q.850
+- [ ] Did the DTMF experiment and know the three modes
+- [ ] Reproduced "the prompt doesn't play" and know the checklist
+- [ ] The `sip-codes.sh` script works on my pcaps
+- [ ] Told both English scripts out loud without looking
+- [ ] Uploaded the configs and a short README to `ops-katas` on GitHub (no passwords)
