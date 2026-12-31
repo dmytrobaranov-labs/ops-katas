@@ -1,0 +1,48 @@
+name: Deploy static site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'azure/static-website/site/**'
+      - '.github/workflows/deploy-static-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # OIDC login to Azure
+
+concurrency:
+  group: static-site-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Upload to $web
+        run: |
+          az storage blob upload-batch \
+            --account-name "${{ vars.STORAGE_ACCOUNT }}" \
+            --auth-mode login \
+            --destination '$web' \
+            --source azure/static-website/site \
+            --overwrite
+
+      - name: Smoke test
+        run: |
+          url="${{ vars.SITE_URL }}"
+          curl -fsS --retry 5 --retry-delay 10 "$url" | grep "Landing Page"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "${url%/}/fakepage")
+          test "$code" = "404"
