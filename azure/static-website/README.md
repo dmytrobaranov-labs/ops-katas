@@ -1,6 +1,6 @@
 # Static website on Azure Storage with GitHub Actions
 
-**Status:** `AI-generated · To verify`
+**Status:** `AI-generated · Verified`
 
 ## Goal
 
@@ -24,4 +24,10 @@ Then delete the role assignment on the storage account and the `production` envi
 
 ## What I learned
 
-_To fill in after the run._
+## What I learned
+
+- A storage account serves a static site from the `$web` container, with a custom 404 page.
+- GitHub Actions signs in to Azure with OIDC, so no secrets are stored.
+- New repositories use immutable OIDC subjects with numeric owner and repository IDs.
+- The deploy identity has a data role on one storage account only.
+- A smoke test after the upload checks the home page and the 404 response.
